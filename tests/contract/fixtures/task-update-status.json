@@ -1,0 +1,8 @@
+{
+    "data": {
+        "task_id": "<id>",
+        "status": "in_progress",
+        "delivery_status": null,
+        "updated": true
+    }
+}

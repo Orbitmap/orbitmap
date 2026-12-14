@@ -1,0 +1,50 @@
+{
+    "name": "work-log-content-duplicate--refused-older-entry-in-window",
+    "rule": "WORK_LOG_CONTENT_DUPLICATE",
+    "verdict": "refused",
+    "summary": "The comparison covers the last ten entries, not only the newest.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "build",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n",
+                "logs": [
+                    {
+                        "type": "note",
+                        "content": "Reproduced the failure on the rename path.",
+                        "seconds_ago": 600
+                    },
+                    {
+                        "type": "decision",
+                        "content": "Chose to fix the cache key, not the query.",
+                        "seconds_ago": 300
+                    }
+                ]
+            }
+        ]
+    },
+    "request": {
+        "method": "POST",
+        "path": "/api/agent/intents/{intent}/logs",
+        "body": {
+            "type": "note",
+            "content": "Reproduced the failure on the rename path."
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "WORK_LOG_CONTENT_DUPLICATE",
+            "message": "The work log entry was rejected: content duplicates a recent entry on this intent (identical or near-identical). If this is a retry, the first entry already landed; if it is new work, say what changed since.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "intent": {
+                "status": "build"
+            }
+        }
+    }
+}

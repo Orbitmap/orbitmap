@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "WORKSPACE_SLUG_TAKEN",
+        "message": "A workspace with slug 'golden-test-workspace' already exists in this account.",
+        "status": 409
+    }
+}

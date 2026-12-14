@@ -1,0 +1,10 @@
+{
+    "error": {
+        "code": "DOCUMENT_NOT_WRITABLE",
+        "message": "Document 'read-only-golden-document' belongs to area(s) 'split-role-read-only-area' (viewer). Writing it needs at least the 'editor' role in ONE of them, and your owner holds the role shown in brackets. Ask an area admin to upgrade your owner in any one of those areas — the document is reachable, the reference is correct.",
+        "status": 403,
+        "required_role": "editor",
+        "current_role": "viewer",
+        "suggestion": "Ask an area admin to give your owner 'editor' or higher in one of the areas listed above."
+    }
+}

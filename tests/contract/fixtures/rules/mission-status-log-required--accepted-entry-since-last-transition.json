@@ -1,0 +1,50 @@
+{
+    "name": "mission-status-log-required--accepted-entry-since-last-transition",
+    "rule": "MISSION_STATUS_LOG_REQUIRED",
+    "verdict": "accepted",
+    "summary": "A caller entry since the last status change satisfies the gate (a mission that never changed status counts all its entries).",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "new",
+                "logs": [
+                    {
+                        "type": "note",
+                        "content": "Agreed the scope with the team.",
+                        "seconds_ago": 300
+                    }
+                ]
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/missions/{mission}/status",
+        "body": {
+            "status": "active"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "mission": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from new to active by GoldenAgent.",
+                    "metadata": {
+                        "to": "active",
+                        "from": "new"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "mission": {
+                "status": "active"
+            }
+        }
+    }
+}

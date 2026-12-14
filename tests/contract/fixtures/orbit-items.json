@@ -1,0 +1,23 @@
+{
+    "data": {
+        "orbit": {
+            "id": "<id>",
+            "name": "Items Orbit",
+            "slug": "<slug>",
+            "status": "active"
+        },
+        "tasks": [
+            {
+                "id": "<id>",
+                "title": "Orbit Task",
+                "status": "todo",
+                "priority": "medium",
+                "task_number": "<number>"
+            }
+        ],
+        "issues": [],
+        "vibes": [],
+        "ideas": [],
+        "documents": []
+    }
+}

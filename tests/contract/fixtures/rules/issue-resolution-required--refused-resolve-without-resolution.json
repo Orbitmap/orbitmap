@@ -1,0 +1,38 @@
+{
+    "name": "issue-resolution-required--refused-resolve-without-resolution",
+    "rule": "ISSUE_RESOLUTION_REQUIRED",
+    "verdict": "refused",
+    "summary": "A real transition into resolved/wont_fix needs a resolution.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "open"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/issues/{issue}/status",
+        "body": {
+            "status": "resolved"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "The resolution field is required when status is resolved or wont_fix.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "issue": {
+                "status": "open",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

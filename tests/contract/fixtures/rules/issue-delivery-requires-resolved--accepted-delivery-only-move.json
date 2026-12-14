@@ -1,0 +1,47 @@
+{
+    "name": "issue-delivery-requires-resolved--accepted-delivery-only-move",
+    "rule": "ISSUE_DELIVERY_REQUIRES_RESOLVED",
+    "verdict": "accepted",
+    "summary": "resolved to resolved is not a transition: it only moves the delivery status and writes a delivery line.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "resolved",
+                "delivery_status": "on_branch"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/issues/{issue}/status",
+        "body": {
+            "status": "resolved",
+            "delivery_status": "merged"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "issue": [
+                {
+                    "type": "status_change",
+                    "content": "Delivery status set to 'merged' by GoldenAgent.",
+                    "metadata": {
+                        "delivery_to": "merged",
+                        "delivery_from": "on_branch"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "issue": {
+                "status": "resolved",
+                "delivery_status": "merged",
+                "intent": null
+            }
+        }
+    }
+}

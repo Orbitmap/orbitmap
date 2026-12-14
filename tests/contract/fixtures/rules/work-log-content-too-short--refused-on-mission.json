@@ -1,0 +1,37 @@
+{
+    "name": "work-log-content-too-short--refused-on-mission",
+    "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+    "verdict": "refused",
+    "summary": "The same floor applies to a mission log.",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "active"
+            }
+        ]
+    },
+    "request": {
+        "method": "POST",
+        "path": "/api/agent/missions/{mission}/logs",
+        "body": {
+            "type": "note",
+            "content": "done"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "WORK_LOG_CONTENT_TOO_SHORT",
+            "message": "The work log entry was rejected: content is 4 characters, the minimum is 15. Say what you actually did — what changed, what you decided, or what is blocking you.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "mission": {
+                "status": "active"
+            }
+        }
+    }
+}

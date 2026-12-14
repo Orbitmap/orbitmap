@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "MISSING_AUTH",
+        "message": "Missing Authorization header with Bearer token.",
+        "status": 401
+    }
+}

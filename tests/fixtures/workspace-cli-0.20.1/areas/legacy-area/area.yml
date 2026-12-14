@@ -1,0 +1,9 @@
+area_id: 22222222-2222-4222-8222-222222222222
+name: Legacy Area
+slug: legacy-area
+description: ""
+git_url: null
+default_branch: main
+agent_instructions_template: null
+settings: {}
+created_at: 2026-12-02T08:38:42Z

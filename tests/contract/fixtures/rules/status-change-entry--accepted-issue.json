@@ -1,0 +1,45 @@
+{
+    "name": "status-change-entry--accepted-issue",
+    "rule": "status_change_entry",
+    "verdict": "accepted",
+    "summary": "An issue transition writes the entry on the issue.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "open"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/issues/{issue}/status",
+        "body": {
+            "status": "investigating"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "issue": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from open to investigating by GoldenAgent.",
+                    "metadata": {
+                        "to": "investigating",
+                        "from": "open"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "issue": {
+                "status": "investigating",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

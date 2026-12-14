@@ -1,0 +1,49 @@
+{
+    "data": {
+        "agent": {
+            "id": "<id>",
+            "name": "GoldenAgent",
+            "slug": "<slug>"
+        },
+        "area": {
+            "id": "<id>",
+            "name": "Golden Test Area",
+            "slug": "<slug>",
+            "description": "An area for golden snapshot contract tests.",
+            "git_url": null,
+            "default_branch": "main"
+        },
+        "missions": [],
+        "intents": [],
+        "workitems": [],
+        "areas": [
+            {
+                "slug": "<slug>",
+                "name": "Golden Test Area",
+                "description": "An area for golden snapshot contract tests.",
+                "default_branch": "main",
+                "git_url": null
+            }
+        ],
+        "documents": [
+            {
+                "slug": "<slug>",
+                "title": "Architecture Overview",
+                "when_to_use": "System architecture reference document.",
+                "scope": "area"
+            }
+        ],
+        "meta": {
+            "more": {
+                "intent": "intent show IN-x · tasks --intent IN-x",
+                "mission": "mission show MS-x · tasks --mission MS-x",
+                "task": "task show TS-x",
+                "document": "doc <slug>"
+            }
+        }
+    },
+    "instructions": {
+        "rule": "first_intent",
+        "text": "Instructions (first intent):\n  This workspace has no missions and no intents yet. Your agent reaches 1 areas.\n\n  Run `orbitmap scan` and read its output before saying anything. It carries CLAUDE.md,\n  README, git status, recent commits, branches, stashes, the stack, and the three most\n  relevant notes in the repository. Read nothing else unless the readback needs one\n  specific file to be true.\n\n  1. Say what you found, in one paragraph — the product, the stack, what is in flight.\n     A wrong fact is cheaper to fix here than inside a proposal.\n  2. Offer two or three intents worth building, one line each, in this product's own\n     words — never \"add tests\" or \"improve error handling\". At least one must be\n     product-shaped. Bias toward work whose plan lands in three to six tasks.\n  3. Create nothing until the user chooses. On a choice: orbitmap intent create with the\n     proposal as a PROPOSED outcome; orbitmap mission create, named for the product, if\n     none exists; orbitmap mission link; then run the brainstorm gate on that intent.\n\n  If the scan says there is nothing to read, say so and ask which repository to connect."
+    }
+}

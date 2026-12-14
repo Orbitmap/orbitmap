@@ -1,0 +1,51 @@
+{
+    "name": "intent-outcomes-unverified--refused-list-in-request-cannot-vouch",
+    "rule": "INTENT_OUTCOMES_UNVERIFIED",
+    "verdict": "refused",
+    "summary": "The marks are read from the STORED field: a verified list sent in the same request does not count.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "in_review",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/intents/{intent}",
+        "body": {
+            "status": "done",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Outcome agreed with the user for this phase."
+                }
+            ],
+            "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user] ✅\n2. The product no longer does the old thing. [user] ✅\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "INTENT_OUTCOMES_UNVERIFIED",
+            "message": "Intent has 2 outcome line(s) neither verified (✅) nor struck through with a reason — refusing to set status 'done'. Verify each against what shipped and mark it, or strike it with a reason, then retry.",
+            "status": 422,
+            "lines": [
+                1,
+                2
+            ]
+        },
+        "instructions": {
+            "rule": "intent_outcomes_unverified",
+            "text": "Instructions (intent outcomes unverified):\n  IN-<code> was NOT moved to done — these outcome lines are neither verified (✅) nor\n  struck through with a reason:\n  - line 1\n  - line 2\n\n  Verify each against what shipped and append ✅, or strike it through as\n  ~~line~~ ❌ dropped: <reason> — never delete a line. Then retry the same status change."
+        },
+        "authored_logs": [],
+        "after": {
+            "intent": {
+                "status": "in_review"
+            }
+        }
+    }
+}

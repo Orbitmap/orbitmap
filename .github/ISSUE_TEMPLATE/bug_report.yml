@@ -1,0 +1,53 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please remove API keys, passwords and connection URLs from what you paste. Security problems go
+        through the security policy, not here.
+  - type: input
+    id: version
+    attributes:
+      label: CLI version
+      description: Output of `orbitmap --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Storage mode
+      options:
+        - Local files
+        - Own Postgres
+        - OrbitMap cloud
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and Node version
+      placeholder: macOS 15, Node 22.3 (`node -v`)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: The commands you ran, in order
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The full output, including the error code
+    validations:
+      required: true

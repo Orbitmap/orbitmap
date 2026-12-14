@@ -1,0 +1,56 @@
+{
+    "name": "outcomes-change-entry--accepted-line-edited",
+    "rule": "outcomes_change_entry",
+    "verdict": "accepted",
+    "summary": "Editing a line of a live list writes one outcomes_change entry naming the line, with the before and after lines.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "build",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/intents/{intent}",
+        "body": {
+            "outcome": "# Outcomes list\n\n1. A user can see the change described here, on every page. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "intent": [
+                {
+                    "type": "outcomes_change",
+                    "content": "Outcomes changed by GoldenAgent: line 1 edited.",
+                    "metadata": {
+                        "added": [],
+                        "after": [
+                            "1. A user can see the change described here, on every page. [user]",
+                            "2. The product no longer does the old thing. [user]"
+                        ],
+                        "before": [
+                            "1. A user can see the change described here. [user]",
+                            "2. The product no longer does the old thing. [user]"
+                        ],
+                        "edited": [
+                            1
+                        ],
+                        "struck": [],
+                        "removed": []
+                    }
+                }
+            ]
+        },
+        "after": {
+            "intent": {
+                "status": "build"
+            }
+        }
+    }
+}

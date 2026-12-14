@@ -1,0 +1,54 @@
+{
+    "name": "intent-outcomes-required--refused-plain-text",
+    "rule": "INTENT_OUTCOMES_REQUIRED",
+    "verdict": "refused",
+    "summary": "Leaving new with a free-text outcome (no list) is refused: problem no_list, then no_acceptance.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "new",
+                "outcome": "An intent with no accepted outcomes list yet."
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/intents/{intent}",
+        "body": {
+            "status": "design",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Outcome agreed with the user for this phase."
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "INTENT_OUTCOMES_REQUIRED",
+            "message": "Intent has no accepted outcomes list — refusing to set status 'design'. Propose the outcome lines in the terminal, get the user to accept the whole list, then write the accepted lines at the top of the outcome field with the acceptance recorded under \"## Source\", and retry.",
+            "status": 422,
+            "problems": [
+                {
+                    "code": "no_list"
+                },
+                {
+                    "code": "no_acceptance"
+                }
+            ]
+        },
+        "instructions": {
+            "rule": "intent_outcomes_required",
+            "text": "Instructions (intent outcomes required):\n  IN-<code> was NOT moved to design — its outcome field does not carry an accepted\n  outcomes list:\n  - no outcomes list at the top of the field\n  - no acceptance record under Source\n\n  Propose the outcomes in the terminal (1–7 lines, ≤160 chars, one promise each, the\n  user type in brackets), refine them with the user until the user accepts the whole\n  list, then write ONLY the accepted lines as the field's first paragraph under\n  \"# Outcomes list\" and record the acceptance under \"## Source\" as\n  \"Outcomes accepted by <who> on <YYYY-MM-DD>\". Then retry the same status change."
+        },
+        "authored_logs": [],
+        "after": {
+            "intent": {
+                "status": "new"
+            }
+        }
+    }
+}

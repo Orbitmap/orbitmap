@@ -1,0 +1,29 @@
+{
+    "data": {
+        "parent_task_id": "<id>",
+        "created_subtasks": [
+            {
+                "id": "<id>",
+                "task_number": "<number>",
+                "display_number": "TS-<code>",
+                "title": "First piece",
+                "status": "todo",
+                "agent_id": "<id>",
+                "sort_order": 0
+            },
+            {
+                "id": "<id>",
+                "task_number": "<number>",
+                "display_number": "TS-<code>",
+                "title": "Second piece",
+                "status": "todo",
+                "agent_id": "<id>",
+                "sort_order": 1
+            }
+        ]
+    },
+    "instructions": {
+        "rule": "subtasks_retired",
+        "text": "Instructions (subtasks retired):\n  TS-<code> was split into ordinary tasks, not subtasks: TS-<code>, TS-<code>.\n  They carry this task's intent, mission, orbit and area, they show up in the\n  task lists, and any agent can be handed one. TS-<code> now depends on them:\n  it will not be auto-picked until every one of them is done, and they are\n  listed in its `dependencies` block rather than in `subtasks`.\n  Subtasks are being retired — an intent is where related work is grouped."
+    }
+}

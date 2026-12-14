@@ -1,0 +1,46 @@
+{
+    "name": "issue-status-map--accepted-reopen-clears-delivery",
+    "rule": "INVALID_TRANSITION",
+    "verdict": "accepted",
+    "summary": "Leaving resolved always clears the delivery status.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "resolved",
+                "delivery_status": "on_branch"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/issues/{issue}/status",
+        "body": {
+            "status": "open"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "issue": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from resolved to open by GoldenAgent.",
+                    "metadata": {
+                        "to": "open",
+                        "from": "resolved"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "issue": {
+                "status": "open",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

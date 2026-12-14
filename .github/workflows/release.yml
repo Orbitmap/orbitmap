@@ -1,0 +1,60 @@
+name: Release
+
+# Pushing a tag vX.Y.Z publishes that version to npm. npm trusts this very file in this repository
+# (trusted publishing over OIDC), so no npm token exists anywhere; see "Releasing" in CONTRIBUTING.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  # Everything that runs code of dependencies happens here, without the right to publish.
+  build:
+    # Only the public repository publishes; a tag in a fork or an archive does nothing.
+    if: github.repository == 'Orbitmap/orbitmap'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The tag matches package.json and is on main
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json ($version)." >&2
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "Tag $GITHUB_REF_NAME is not on main." >&2
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run verify -- --exclude 'tests/pg/**'
+      - run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: orbitmap-*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # proves to npm that this workflow publishes
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      # trusted publishing needs npm 11.5.1 or newer
+      - run: npm install -g npm@11
+      - run: npm publish ./orbitmap-*.tgz --provenance --access public

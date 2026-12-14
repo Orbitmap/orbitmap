@@ -1,0 +1,50 @@
+{
+    "data": [
+        {
+            "id": "<id>",
+            "title": "API Reference",
+            "context": "Complete API reference documentation.",
+            "slug": "<slug>",
+            "type": "api",
+            "version": 1,
+            "status": "published",
+            "updated_at": "<timestamp>",
+            "_shared": false,
+            "_workspace": false,
+            "area_id": "<id>",
+            "area": {
+                "id": "<id>",
+                "slug": "<slug>",
+                "name": "Golden Test Area"
+            },
+            "sections_count": 0
+        }
+    ],
+    "meta": {
+        "count": 1,
+        "total": 1,
+        "next_cursor": null,
+        "per_area": [
+            {
+                "slug": "<slug>",
+                "shown": 1,
+                "total": 1
+            }
+        ],
+        "applied_filters": {
+            "areas": "all reachable (1)",
+            "status": "published",
+            "hidden_by_status": 0,
+            "assignee": null,
+            "intent": null,
+            "mission": null,
+            "limit": 30
+        },
+        "scope": "workspace",
+        "workspace": {
+            "id": "<id>",
+            "slug": "<slug>",
+            "name": "Golden Test Workspace"
+        }
+    }
+}

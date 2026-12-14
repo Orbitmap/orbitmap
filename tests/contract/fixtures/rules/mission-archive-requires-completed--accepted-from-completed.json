@@ -1,0 +1,55 @@
+{
+    "name": "mission-archive-requires-completed--accepted-from-completed",
+    "rule": "MISSION_ARCHIVE_REQUIRES_COMPLETED",
+    "verdict": "accepted",
+    "summary": "A completed mission archives.",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "completed",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/missions/{mission}/status",
+        "body": {
+            "status": "archived",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Archiving the mission."
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "mission": [
+                {
+                    "type": "decision",
+                    "content": "Archiving the mission.",
+                    "metadata": []
+                },
+                {
+                    "type": "status_change",
+                    "content": "Status changed from completed to archived by GoldenAgent.",
+                    "metadata": {
+                        "to": "archived",
+                        "from": "completed"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "mission": {
+                "status": "archived"
+            }
+        }
+    }
+}

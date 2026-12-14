@@ -1,0 +1,69 @@
+{
+    "name": "task-close-check--accepted-missing-delivery-only",
+    "rule": "task_close_check",
+    "verdict": "accepted",
+    "summary": "A closing code_change but no delivery status: the delivery line only.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "in_progress",
+                "logs": [
+                    {
+                        "type": "status_change",
+                        "content": "Status changed from todo to in_progress by GoldenAgent.",
+                        "seconds_ago": 2400,
+                        "metadata": {
+                            "from": "todo",
+                            "to": "in_progress"
+                        }
+                    },
+                    {
+                        "type": "note",
+                        "content": "Mapped the failing call sites during the work.",
+                        "seconds_ago": 1200
+                    },
+                    {
+                        "type": "code_change",
+                        "content": "Changed the cache key to include the area.",
+                        "seconds_ago": 600
+                    }
+                ]
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/tasks/{task}/status",
+        "body": {
+            "status": "in_review"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": {
+            "rule": "task_close_check",
+            "text": "Instructions (task close check):\n  TS-<code> moved to in_review, but its close-out record has gaps — fix them now:\n  - The delivery status is not set — set it:\n    orbitmap status TS-<code> in_review --delivery <on_branch|merged|released>"
+        },
+        "authored_logs": {
+            "task": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from in_progress to in_review by GoldenAgent.",
+                    "metadata": {
+                        "to": "in_review",
+                        "from": "in_progress"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "task": {
+                "status": "in_review",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

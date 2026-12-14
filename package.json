@@ -1,0 +1,63 @@
+{
+  "name": "orbitmap",
+  "version": "1.0.0",
+  "description": "Project management CLI for AI coding agents — works with Gemini CLI, GPT Codex, Claude Code, and any agent with shell access.",
+  "type": "module",
+  "bin": {
+    "orbitmap": "./dist/index.js"
+  },
+  "files": [
+    "dist/",
+    "migrations/",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "TRADEMARKS.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:contract": "vitest run tests/contract",
+    "verify": "npm run build && vitest run",
+    "prepare": "tsc",
+    "context": "node dist/index.js context",
+    "test:pg": "node scripts/test-pg.mjs",
+    "test:pg:scale": "node scripts/test-pg.mjs --scale"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Orbitmap/orbitmap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Orbitmap/orbitmap/issues"
+  },
+  "keywords": [
+    "orbitmap",
+    "cli",
+    "agent",
+    "ai",
+    "project-management",
+    "task-management",
+    "gemini",
+    "codex",
+    "claude"
+  ],
+  "author": "Orbitmap Sp. z o.o.",
+  "license": "Apache-2.0",
+  "homepage": "https://orbitmap.ai",
+  "dependencies": {
+    "commander": "^14.0.3",
+    "pg": "8.23.1",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.0",
+    "@types/pg": "8.23.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

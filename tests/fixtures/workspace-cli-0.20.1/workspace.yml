@@ -1,0 +1,15 @@
+schema_version: 2
+workspace_id: 11111111-1111-4111-8111-111111111111
+name: Legacy Workspace
+slug: legacy-workspace
+description: ""
+settings: {}
+created_at: 2026-12-02T08:38:42Z
+counters:
+  task: 1
+  issue: 1
+  idea: 0
+  vibe: 0
+  intent: 1
+  mission: 1
+default_area: legacy-area

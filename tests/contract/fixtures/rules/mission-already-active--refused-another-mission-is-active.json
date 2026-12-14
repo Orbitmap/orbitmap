@@ -1,0 +1,49 @@
+{
+    "name": "mission-already-active--refused-another-mission-is-active",
+    "rule": "MISSION_ALREADY_ACTIVE",
+    "verdict": "refused",
+    "summary": "Starting a mission while another one is active in the workspace is refused.",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "new"
+            },
+            {
+                "ref": "mission_b",
+                "status": "active"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/missions/{mission}/status",
+        "body": {
+            "status": "active",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Starting the second mission."
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "MISSION_ALREADY_ACTIVE",
+            "message": "Mission \"Mission mission_b\" is already active in this workspace.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "mission": {
+                "status": "new"
+            },
+            "mission_b": {
+                "status": "active"
+            }
+        }
+    }
+}

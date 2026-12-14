@@ -1,0 +1,15 @@
+{
+    "error": {
+        "code": "TASK_NOT_OWNED",
+        "message": "This task is assigned to another agent. You can view it but cannot modify it. To take it over on the user's explicit confirmation, call PATCH /tasks/{id}/assign or POST /tasks/{id}/start with confirm_reassign=true.",
+        "status": 403,
+        "details": {
+            "current_owner": {
+                "agent_id": "<id>",
+                "name": "OtherGoldenAgent",
+                "slug": "<slug>"
+            },
+            "supported_path": "PATCH /tasks/{id}/assign with confirm_reassign=true"
+        }
+    }
+}

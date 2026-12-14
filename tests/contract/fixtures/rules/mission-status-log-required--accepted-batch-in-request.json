@@ -1,0 +1,55 @@
+{
+    "name": "mission-status-log-required--accepted-batch-in-request",
+    "rule": "MISSION_STATUS_LOG_REQUIRED",
+    "verdict": "accepted",
+    "summary": "logs[] satisfies the gate; the entries and the transition line are written.",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "new",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/missions/{mission}/status",
+        "body": {
+            "status": "active",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Mission kicked off with the agreed scope."
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "mission": [
+                {
+                    "type": "decision",
+                    "content": "Mission kicked off with the agreed scope.",
+                    "metadata": []
+                },
+                {
+                    "type": "status_change",
+                    "content": "Status changed from new to active by GoldenAgent.",
+                    "metadata": {
+                        "to": "active",
+                        "from": "new"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "mission": {
+                "status": "active"
+            }
+        }
+    }
+}

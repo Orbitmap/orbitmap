@@ -1,0 +1,23 @@
+{
+    "data": {
+        "id": "<id>",
+        "name": "Detail Orbit",
+        "description": "Orbit used for detail endpoint contract testing.",
+        "slug": "<slug>",
+        "status": "active",
+        "color": null,
+        "workspace_id": "<id>",
+        "sort_order": 1,
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "areas": [
+            {
+                "id": "<id>",
+                "name": "Golden Test Area",
+                "slug": "<slug>"
+            }
+        ],
+        "task_counts": [],
+        "resources": []
+    }
+}

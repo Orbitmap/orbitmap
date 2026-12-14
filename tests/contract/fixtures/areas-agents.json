@@ -1,0 +1,13 @@
+{
+    "data": [
+        {
+            "id": "<id>",
+            "name": "GoldenAgent",
+            "slug": "<slug>",
+            "role": "member"
+        }
+    ],
+    "meta": {
+        "count": 1
+    }
+}

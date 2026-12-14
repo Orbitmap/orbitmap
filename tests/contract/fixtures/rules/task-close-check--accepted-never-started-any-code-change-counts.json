@@ -1,0 +1,53 @@
+{
+    "name": "task-close-check--accepted-never-started-any-code-change-counts",
+    "rule": "task_close_check",
+    "verdict": "accepted",
+    "summary": "A task that was never in_progress has no anchor: any code_change since creation counts.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "todo",
+                "logs": [
+                    {
+                        "type": "code_change",
+                        "content": "Changed the cache key to include the area.",
+                        "seconds_ago": 600
+                    }
+                ]
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/tasks/{task}/status",
+        "body": {
+            "status": "done",
+            "delivery_status": "merged"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "task": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from todo to done by GoldenAgent. Delivery status set to 'merged'.",
+                    "metadata": {
+                        "to": "done",
+                        "from": "todo"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "task": {
+                "status": "done",
+                "delivery_status": "merged",
+                "intent": null
+            }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "data": {
+        "id": "<id>",
+        "idea_number": "<number>",
+        "display_number": "ID-<code>",
+        "area_id": "<id>",
+        "area": {
+            "id": "<id>",
+            "slug": "<slug>",
+            "name": "Golden Test Area"
+        },
+        "workspace_id": "<id>",
+        "title": "Golden Idea",
+        "status": "pending",
+        "priority": "low",
+        "created": true
+    }
+}

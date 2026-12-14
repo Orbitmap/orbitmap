@@ -1,0 +1,21 @@
+{
+    "data": {
+        "id": "<id>",
+        "workspace_id": "<id>",
+        "areas": [
+            "<id>",
+            "<id>"
+        ],
+        "title": "Architecture Guide",
+        "context": "System architecture guide for contributors.",
+        "slug": "<slug>",
+        "type": "architecture",
+        "version": 1,
+        "status": "published",
+        "source_path": null,
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "_shared": false,
+        "table_of_contents": []
+    }
+}

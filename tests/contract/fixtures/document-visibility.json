@@ -1,0 +1,10 @@
+{
+    "data": {
+        "updated": true,
+        "document_id": "<id>",
+        "area_id": "<id>",
+        "agent_ids": [
+            "<id>"
+        ]
+    }
+}

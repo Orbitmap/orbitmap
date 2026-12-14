@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "ACCESS_DENIED",
+        "message": "Only an agent with access to all workspaces can create one.",
+        "status": 403
+    }
+}

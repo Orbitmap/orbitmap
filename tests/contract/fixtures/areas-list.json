@@ -1,0 +1,22 @@
+{
+    "data": [
+        {
+            "id": "<id>",
+            "name": "Golden Test Area",
+            "slug": "<slug>",
+            "description": "An area for golden snapshot contract tests.",
+            "git_url": null,
+            "updated_at": "<timestamp>",
+            "role": "member",
+            "workspace": {
+                "id": "<id>",
+                "name": "Golden Test Workspace",
+                "slug": "<slug>"
+            },
+            "_current": true
+        }
+    ],
+    "meta": {
+        "count": 1
+    }
+}

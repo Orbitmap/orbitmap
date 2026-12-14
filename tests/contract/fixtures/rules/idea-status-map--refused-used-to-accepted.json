@@ -1,0 +1,36 @@
+{
+    "name": "idea-status-map--refused-used-to-accepted",
+    "rule": "INVALID_STATUS_TRANSITION",
+    "verdict": "refused",
+    "summary": "A used idea can only go back to pending.",
+    "state": {
+        "ideas": [
+            {
+                "ref": "idea",
+                "status": "used"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/ideas/{idea}/status",
+        "body": {
+            "status": "accepted"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "INVALID_STATUS_TRANSITION",
+            "message": "Cannot transition from 'used' to 'accepted'. Valid transitions: pending.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "idea": {
+                "status": "used"
+            }
+        }
+    }
+}

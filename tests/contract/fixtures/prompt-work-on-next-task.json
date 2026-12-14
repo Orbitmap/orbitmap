@@ -1,0 +1,6 @@
+{
+    "data": {
+        "content": "You are **GoldenAgent** working on area **Golden Test Area**.\n\n## Next task: Next Task For Prompt\n**ID:** <id>\n**Priority:** high\n\n### Description\nThis is the task description for the prompt.\n\n### Steps\n1. Call `start_task(task_id='<id>')` to begin\n2. Create the git branch locally\n3. Read relevant documentation\n4. Implement the task\n5. Log your progress\n6. When done, call `update_task_status(task_id, 'done')`\n",
+        "has_task": true
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "data": {
+        "id": "<id>",
+        "idea_number": "<number>",
+        "display_number": "ID-<code>",
+        "area_id": "<id>",
+        "area": {
+            "id": "<id>",
+            "slug": "<slug>",
+            "name": "Golden Test Area"
+        },
+        "areas": [
+            {
+                "id": "<id>",
+                "slug": "<slug>",
+                "name": "Golden Test Area"
+            }
+        ],
+        "workspace_id": "<id>",
+        "title": "Golden Show Idea",
+        "content": "An idea used for the show-endpoint golden snapshot.",
+        "status": "pending",
+        "priority": "medium",
+        "mission_id": null,
+        "assigned_user_id": null,
+        "assigned_agent_id": null,
+        "created_by": {
+            "type": "agent",
+            "id": "<id>",
+            "name": "GoldenAgent"
+        },
+        "metadata": [],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>"
+    }
+}

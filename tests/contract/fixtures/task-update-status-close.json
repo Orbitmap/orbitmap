@@ -1,0 +1,12 @@
+{
+    "data": {
+        "task_id": "<id>",
+        "status": "in_review",
+        "delivery_status": null,
+        "updated": true
+    },
+    "instructions": {
+        "rule": "task_close_check",
+        "text": "Instructions (task close check):\n  TS-<code> moved to in_review, but its close-out record has gaps — fix them now:\n  - No closing code_change since in_progress — log what shipped before\n    finishing: orbitmap log TS-<code> \"…\" --type code_change\n  - The delivery status is not set — set it:\n    orbitmap status TS-<code> in_review --delivery <on_branch|merged|released>"
+    }
+}

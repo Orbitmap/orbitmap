@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "TASK_NOT_FOUND",
+        "message": "Task with ID '<id>' not found.",
+        "status": 404
+    }
+}

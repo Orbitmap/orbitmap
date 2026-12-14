@@ -1,0 +1,824 @@
+{
+    "schema_version": "10.25.0",
+    "description": "OrbitMap Agent API (/api/agent/*) golden response fixtures. Canonical, normalized response bodies consumed by the MCP (Python) and CLI (Node) contract tests. Values are placeholders (see placeholders[]) where volatile.",
+    "placeholders": [
+        "<id>",
+        "<timestamp>",
+        "<number>",
+        "<code>",
+        "<slug>",
+        "<redacted>",
+        "<path>",
+        "<url>"
+    ],
+    "fixtures": [
+        {
+            "name": "area-members",
+            "file": "area-members.json",
+            "method": "GET",
+            "path": "/api/agent/areas/{area_id}/members",
+            "status": 200,
+            "sha256": "45f2e4d0551943a43c10a99faf09a0cc00ed42e8a9bcd4a97e79b0f5d2d69b9a"
+        },
+        {
+            "name": "area-overview",
+            "file": "area-overview.json",
+            "method": "GET",
+            "path": "/api/agent/areas/{area_id}/overview",
+            "status": 200,
+            "sha256": "5df9d0c4f9fe9c94286f46c592d3d20524df08ab7063793ac03e9fe49d9a3eac"
+        },
+        {
+            "name": "areas-agents",
+            "file": "areas-agents.json",
+            "method": "GET",
+            "path": "/api/agent/areas/{area_id}/agents",
+            "status": 200,
+            "sha256": "0b616b35f5aa1fb511f1ca4153a9543056dbc8e95fa1783c01298dec1a22eb7c"
+        },
+        {
+            "name": "areas-list",
+            "file": "areas-list.json",
+            "method": "GET",
+            "path": "/api/agent/areas",
+            "status": 200,
+            "sha256": "6e351304150e47601089e550396df8e9737e5a7dcf6d5e4c958a1f130fd3eec9"
+        },
+        {
+            "name": "areas-list-multi-workspace",
+            "file": "areas-list-multi-workspace.json",
+            "method": "GET",
+            "path": "/api/agent/areas",
+            "status": 200,
+            "sha256": "63371f40c5c7d337e41fb8cbac527dbd55431322be31cf39b573576c57c246bc"
+        },
+        {
+            "name": "context",
+            "file": "context.json",
+            "method": "GET",
+            "path": "/api/agent/context",
+            "status": 200,
+            "sha256": "6dfdcb922d97c895bf3c32a05c656ab5df44e0bbb8347108ae0e23418f23c417"
+        },
+        {
+            "name": "document-confirm-update-upload",
+            "file": "document-confirm-update-upload.json",
+            "method": "POST",
+            "path": "/api/agent/documents/{id_or_slug}/confirm-upload",
+            "status": 200,
+            "sha256": "f3b23a7d0d073b194704e722bac00b5babf74806bef9cc6b14c87c60ce669319"
+        },
+        {
+            "name": "document-confirm-upload",
+            "file": "document-confirm-upload.json",
+            "method": "POST",
+            "path": "/api/agent/documents/confirm-upload",
+            "status": 201,
+            "sha256": "a9773726a2ac676cefb297f3d742665871b23c9ac482f93cd5e4d29c08f68ded"
+        },
+        {
+            "name": "document-create",
+            "file": "document-create.json",
+            "method": "POST",
+            "path": "/api/agent/documents",
+            "status": 201,
+            "sha256": "016d5e24587f297fa8be3361ef3235951653142122fc4bff7fdf1746dea24b89"
+        },
+        {
+            "name": "document-metadata",
+            "file": "document-metadata.json",
+            "method": "PATCH",
+            "path": "/api/agent/documents/{id_or_slug}/metadata",
+            "status": 200,
+            "sha256": "a1d543ce5bb19fa7dacd55a4dad69c564a5e7a9ca19571c09861b43b737acd09"
+        },
+        {
+            "name": "document-patch",
+            "file": "document-patch.json",
+            "method": "PATCH",
+            "path": "/api/agent/documents/{id_or_slug}",
+            "status": 200,
+            "sha256": "d0d85f838bbf425733aabe10589fd06f8c835832ff3ffa9ef98ed6777b7bd33a"
+        },
+        {
+            "name": "document-share",
+            "file": "document-share.json",
+            "method": "POST",
+            "path": "/api/agent/documents/{document_id}/share",
+            "status": 201,
+            "sha256": "01f04745af747aea57f1adb9a892e085ca26e298c0627488f63840a2e123b7ff"
+        },
+        {
+            "name": "document-show",
+            "file": "document-show.json",
+            "method": "GET",
+            "path": "/api/agent/documents/{id_or_slug}",
+            "status": 200,
+            "sha256": "fcc01e49b25ac8e0437d53465cbede5ba66622dc73454a31cee633614431e015"
+        },
+        {
+            "name": "document-status",
+            "file": "document-status.json",
+            "method": "PATCH",
+            "path": "/api/agent/documents/{id_or_slug}/status",
+            "status": 200,
+            "sha256": "efedec919a54fef20f66c3ee2a247dc43739a65035a5d64dad9a5cbb20e025e2"
+        },
+        {
+            "name": "document-unshare",
+            "file": "document-unshare.json",
+            "method": "DELETE",
+            "path": "/api/agent/documents/{document_id}/share/{area_id}",
+            "status": 200,
+            "sha256": "826c9bf9dd7f54d9bf81f65616300c6c27be92b0d9991d55c37191fa900d6f83"
+        },
+        {
+            "name": "document-update",
+            "file": "document-update.json",
+            "method": "PUT",
+            "path": "/api/agent/documents/{id_or_slug}",
+            "status": 200,
+            "sha256": "f3b23a7d0d073b194704e722bac00b5babf74806bef9cc6b14c87c60ce669319"
+        },
+        {
+            "name": "document-update-upload-url",
+            "file": "document-update-upload-url.json",
+            "method": "POST",
+            "path": "/api/agent/documents/{id_or_slug}/upload-url",
+            "status": 200,
+            "sha256": "1f647acd06e4b2ab387fb7e6deb29f4bda513b12537f837c0c0bb391c8095e12"
+        },
+        {
+            "name": "document-upload-url",
+            "file": "document-upload-url.json",
+            "method": "POST",
+            "path": "/api/agent/documents/upload-url",
+            "status": 200,
+            "sha256": "1b81d5193f305eeb57a408ddc8b04c983cb26d3fe32c271a1a17bfdcd50fc59d"
+        },
+        {
+            "name": "document-visibility",
+            "file": "document-visibility.json",
+            "method": "PUT",
+            "path": "/api/agent/documents/{document_id}/share/{area_id}/visibility",
+            "status": 200,
+            "sha256": "2692dc27bdd0dd7467776c71bfc75f46e11c58e7b35790401f6e0137245edd43"
+        },
+        {
+            "name": "documents-list",
+            "file": "documents-list.json",
+            "method": "GET",
+            "path": "/api/agent/documents",
+            "status": 200,
+            "sha256": "5dbbc0686c2731792923850329d207b3ba5775f3732168ba8124b8ad7a215c0a"
+        },
+        {
+            "name": "error-400-area-context",
+            "file": "error-400-area-context.json",
+            "method": "GET",
+            "path": "/api/agent/issues",
+            "status": 400,
+            "sha256": "4e76114a94ecbf3751af8c5ee893c473554a9913f70b1163bf02a7bdfb026f45"
+        },
+        {
+            "name": "error-400-no-area-access",
+            "file": "error-400-no-area-access.json",
+            "method": "GET",
+            "path": "/api/agent/issues",
+            "status": 400,
+            "sha256": "c7e703267a28aed36dfe3a3305d802b48a44ef027ecf8858de61a8673406f70a"
+        },
+        {
+            "name": "error-400-workspace-context",
+            "file": "error-400-workspace-context.json",
+            "method": "GET",
+            "path": "/api/agent/intents",
+            "status": 400,
+            "sha256": "d8824a190dca99f0bdb2fecabfae068714402ebd0a7aa5af6bd51324b8af554a"
+        },
+        {
+            "name": "error-400-workspace-context-multi",
+            "file": "error-400-workspace-context-multi.json",
+            "method": "GET",
+            "path": "/api/agent/intents",
+            "status": 400,
+            "sha256": "63476290fbabf564ef1387b131e39a596751613556d6f34f4125ab0685524489"
+        },
+        {
+            "name": "error-401",
+            "file": "error-401.json",
+            "method": "GET",
+            "path": "/api/agent/context",
+            "status": 401,
+            "sha256": "fb2de38dba2038b6bf0beef6cfbc668751fb80a3616090bb707c2dc51598b632"
+        },
+        {
+            "name": "error-403",
+            "file": "error-403.json",
+            "method": "GET",
+            "path": "/api/agent/context",
+            "status": 403,
+            "sha256": "67162ac3364351df5623d66340bc5effc6e14adc0e13cbb16c6b8e5491386498"
+        },
+        {
+            "name": "error-403-document-not-reachable",
+            "file": "error-403-document-not-reachable.json",
+            "method": "GET",
+            "path": "/api/agent/documents/{id_or_slug}",
+            "status": 403,
+            "sha256": "2d9a48eca35487fc83bcb7ef143370e50e2a872b0fe64e459cba8d4efdb3b7fe"
+        },
+        {
+            "name": "error-403-document-not-writable",
+            "file": "error-403-document-not-writable.json",
+            "method": "PUT",
+            "path": "/api/agent/documents/{id_or_slug}",
+            "status": 403,
+            "sha256": "455340c07a93b6cff77bb03be3c00e976de4e21c218b3169c53acc1e2a774eca"
+        },
+        {
+            "name": "error-403-rich",
+            "file": "error-403-rich.json",
+            "method": "POST",
+            "path": "/api/agent/tasks",
+            "status": 403,
+            "sha256": "87a6ba754087846d7e81f562baa314f8a35e0f9f0279a9fe6719b5534d3671e2"
+        },
+        {
+            "name": "error-403-task-not-owned",
+            "file": "error-403-task-not-owned.json",
+            "method": "PATCH",
+            "path": "/api/agent/tasks/{task_id}/assign",
+            "status": 403,
+            "sha256": "69cf4bbc88e253cba929094abec2ee49c89e426fd77026790417fa3b73155c04"
+        },
+        {
+            "name": "error-403-workspace-create-selected",
+            "file": "error-403-workspace-create-selected.json",
+            "method": "POST",
+            "path": "/api/agent/workspaces",
+            "status": 403,
+            "sha256": "ea4b8181a35149c6b7afb8e2fbe72ca5d3dded726b5517846e88a0e8218c0182"
+        },
+        {
+            "name": "error-403-workspace-header-mismatch",
+            "file": "error-403-workspace-header-mismatch.json",
+            "method": "GET",
+            "path": "/api/agent/context",
+            "status": 403,
+            "sha256": "80db10ceb81eda8288da0086489490479b91aca90828f35a5d524a7e6b67f030"
+        },
+        {
+            "name": "error-403-workspace-no-access",
+            "file": "error-403-workspace-no-access.json",
+            "method": "GET",
+            "path": "/api/agent/intents",
+            "status": 403,
+            "sha256": "0ab9a260ed9c8080be36bda28fffe0f0f5315d775be541b6c15fc9cfefc11d96"
+        },
+        {
+            "name": "error-403-workspace-role",
+            "file": "error-403-workspace-role.json",
+            "method": "POST",
+            "path": "/api/agent/intents",
+            "status": 403,
+            "sha256": "a036c8b035f837daf136912017645a76654ea17876374e66f0577e1aa049ab4f"
+        },
+        {
+            "name": "error-404",
+            "file": "error-404.json",
+            "method": "GET",
+            "path": "/api/agent/tasks/{task_id}",
+            "status": 404,
+            "sha256": "699ad3a9b9004218ac25b476e8189d66f67a7a9e0d10ae04745d6128b5bccad4"
+        },
+        {
+            "name": "error-404-not-shared",
+            "file": "error-404-not-shared.json",
+            "method": "DELETE",
+            "path": "/api/agent/documents/{document_id}/share/{area_id}",
+            "status": 404,
+            "sha256": "be1edbe6b80525b05e56a33c8fa20d80eb3719ac7d1c1850074bac42cfb22a88"
+        },
+        {
+            "name": "error-404-workspace",
+            "file": "error-404-workspace.json",
+            "method": "GET",
+            "path": "/api/agent/context",
+            "status": 404,
+            "sha256": "85f51ed29c924ea1f626da50f44956395024510f4477b6c36aaa25e1beeb6a4d"
+        },
+        {
+            "name": "error-409-document-archived",
+            "file": "error-409-document-archived.json",
+            "method": "PUT",
+            "path": "/api/agent/documents/{id_or_slug}",
+            "status": 409,
+            "sha256": "7f6235f6aee157190a612f42bfd1a201fa16f9c65e0e79fdff700f397fb84573"
+        },
+        {
+            "name": "error-409-last-area-detach",
+            "file": "error-409-last-area-detach.json",
+            "method": "DELETE",
+            "path": "/api/agent/documents/{document_id}/share/{area_id}",
+            "status": 409,
+            "sha256": "a3cd9aebfa51824dcb97e1744fe791592b7f1578f810d59948fa895aee55ee7d"
+        },
+        {
+            "name": "error-409-workspace-slug",
+            "file": "error-409-workspace-slug.json",
+            "method": "POST",
+            "path": "/api/agent/workspaces",
+            "status": 409,
+            "sha256": "e9d6aec47eaf14b3121ad964e333e997b66d6c0e278c9db02916b00b4aac4df1"
+        },
+        {
+            "name": "error-422-area-workspace-mismatch",
+            "file": "error-422-area-workspace-mismatch.json",
+            "method": "GET",
+            "path": "/api/agent/context",
+            "status": 422,
+            "sha256": "a9f0188eb2fe8d05ef2062afac34aed29a8467f068808121938a71ecab6d6d91"
+        },
+        {
+            "name": "error-422-cross-workspace",
+            "file": "error-422-cross-workspace.json",
+            "method": "POST",
+            "path": "/api/agent/documents/{document_id}/share",
+            "status": 422,
+            "sha256": "c47361a28bac18390fd2e3925298c23ebc234da810fb8129ce5c4194e2cd9cc6"
+        },
+        {
+            "name": "error-422-document-metadata-empty",
+            "file": "error-422-document-metadata-empty.json",
+            "method": "PATCH",
+            "path": "/api/agent/documents/{id_or_slug}/metadata",
+            "status": 422,
+            "sha256": "aaba27d0fad07041d7dc22a44664524f684e3e3a67fb4764e5a31002cb209371"
+        },
+        {
+            "name": "error-422-intent-close-on-branch-issue",
+            "file": "error-422-intent-close-on-branch-issue.json",
+            "method": "PATCH",
+            "path": "/api/agent/intents/{id_or_number}",
+            "status": 422,
+            "sha256": "ac82cb265c660d94bd11ea066991897f518b228eee27ccb8c82381710e8f8636"
+        },
+        {
+            "name": "error-422-intent-close-open-items",
+            "file": "error-422-intent-close-open-items.json",
+            "method": "PATCH",
+            "path": "/api/agent/intents/{id_or_number}",
+            "status": 422,
+            "sha256": "dda3afbd4008d99353a47f245e8ce4a82e98ad1c232c822c158f5acecbf13528"
+        },
+        {
+            "name": "error-422-intent-outcomes-required",
+            "file": "error-422-intent-outcomes-required.json",
+            "method": "PATCH",
+            "path": "/api/agent/intents/{id_or_number}",
+            "status": 422,
+            "sha256": "e9f357cf69d65cbe68e29c61e9ef48dcd955cb7db20af66b544afc7ba5c85794"
+        },
+        {
+            "name": "error-422-intent-outcomes-unverified",
+            "file": "error-422-intent-outcomes-unverified.json",
+            "method": "PATCH",
+            "path": "/api/agent/intents/{id_or_number}",
+            "status": 422,
+            "sha256": "f30b78fe42195ca6895002c21f01756d2d0924c66ba929f9375dcac8460128f1"
+        },
+        {
+            "name": "error-422-unknown-status-filter",
+            "file": "error-422-unknown-status-filter.json",
+            "method": "GET",
+            "path": "/api/agent/tasks",
+            "status": 422,
+            "sha256": "61b8de37a88c26f713a0f2ecdea949fb67c457b191ba99fb968c70e0b2be0875"
+        },
+        {
+            "name": "error-426-cli-upgrade-required",
+            "file": "error-426-cli-upgrade-required.json",
+            "method": "GET",
+            "path": "/api/agent/context",
+            "status": 426,
+            "sha256": "c8628c93bcaf5e65cfa512912f6ada26cc580ef354369688527293b0250a4bf0"
+        },
+        {
+            "name": "error-503-storage-write-failed",
+            "file": "error-503-storage-write-failed.json",
+            "method": "PUT",
+            "path": "/api/agent/documents/{id_or_slug}",
+            "status": 503,
+            "sha256": "595b04d06e321576365c7134ab2838a3be94d07e590f60d402a68f087d6f007f"
+        },
+        {
+            "name": "idea-create",
+            "file": "idea-create.json",
+            "method": "POST",
+            "path": "/api/agent/ideas",
+            "status": 201,
+            "sha256": "8f8cfce3977f38146df398bfc894d4d558436068ad7cf192d4220874c4361716"
+        },
+        {
+            "name": "idea-create-workspace",
+            "file": "idea-create-workspace.json",
+            "method": "POST",
+            "path": "/api/agent/ideas",
+            "status": 201,
+            "sha256": "3d15be9534bb9bfc6dfed28b5ca6031fe5db4d776df42eca7514ac22665413b9"
+        },
+        {
+            "name": "idea-edit-content",
+            "file": "idea-edit-content.json",
+            "method": "PATCH",
+            "path": "/api/agent/ideas/{id_or_number}/content",
+            "status": 200,
+            "sha256": "815954a85cebee8caafec2c43c1d8931e1e7166556505a1c0bcbcfe0f66d8620"
+        },
+        {
+            "name": "idea-show",
+            "file": "idea-show.json",
+            "method": "GET",
+            "path": "/api/agent/ideas/{id_or_number}",
+            "status": 200,
+            "sha256": "74ecfe94e64bd5bd56f0ccecd4217086d19d3c98d51d0ab889c33e76c4d8bc7e"
+        },
+        {
+            "name": "ideas-list",
+            "file": "ideas-list.json",
+            "method": "GET",
+            "path": "/api/agent/ideas",
+            "status": 200,
+            "sha256": "af47abfc475af1d23ff2d4045b45d61fc6df3e1962aefb319fb02db005c4971f"
+        },
+        {
+            "name": "intent-create",
+            "file": "intent-create.json",
+            "method": "POST",
+            "path": "/api/agent/intents",
+            "status": 201,
+            "sha256": "9accc911f59f04caa035dffbf267ca3790646f0aee5d7af199ea5b0ef3d7582d"
+        },
+        {
+            "name": "intent-show",
+            "file": "intent-show.json",
+            "method": "GET",
+            "path": "/api/agent/intents/{id_or_number}",
+            "status": 200,
+            "sha256": "96bf38fe675a6b57a413416a804af6082f15024bd555c913cc37c14a268cb3d0"
+        },
+        {
+            "name": "intent-slim",
+            "file": "intent-slim.json",
+            "method": "GET",
+            "path": "/api/agent/intents/{id_or_number}?slim=1",
+            "status": 200,
+            "sha256": "c6469e38f00534e5e917dfc56e8a956b9b7232e90fdd6511a004b302710d15a0"
+        },
+        {
+            "name": "intent-update",
+            "file": "intent-update.json",
+            "method": "PATCH",
+            "path": "/api/agent/intents/{id_or_number}",
+            "status": 200,
+            "sha256": "69d8596923f68cc66d3e97c0937eb8cfd40657ec0c36d04e79c0bcc3c63be608"
+        },
+        {
+            "name": "intent-update-review",
+            "file": "intent-update-review.json",
+            "method": "PATCH",
+            "path": "/api/agent/intents/{id_or_number}",
+            "status": 200,
+            "sha256": "08a0b6db234c6b5abdd722eb1375820e91023fcf636daff2c9edb4b4df0360bd"
+        },
+        {
+            "name": "intents-list",
+            "file": "intents-list.json",
+            "method": "GET",
+            "path": "/api/agent/intents",
+            "status": 200,
+            "sha256": "1da5c1266d234e646a8313b257d6492baa833689a30188ef177e163afec8f2b6"
+        },
+        {
+            "name": "issue-create",
+            "file": "issue-create.json",
+            "method": "POST",
+            "path": "/api/agent/issues",
+            "status": 201,
+            "sha256": "0a0d4a11e86894a8040d0334578b025a302e20d659dcbb3c2849c64fbd0b3712"
+        },
+        {
+            "name": "issue-edit-content",
+            "file": "issue-edit-content.json",
+            "method": "PATCH",
+            "path": "/api/agent/issues/{id_or_number}/content",
+            "status": 200,
+            "sha256": "365a37b2ffa7259096d945b9f15136583fa0106947dddef9765710dd97c3640b"
+        },
+        {
+            "name": "issue-log-create",
+            "file": "issue-log-create.json",
+            "method": "POST",
+            "path": "/api/agent/issues/{id_or_number}/logs",
+            "status": 201,
+            "sha256": "350ebd705b69a0c4bf15d640d8444332c63f580825ba1f452b8e7fdf6006b4b7"
+        },
+        {
+            "name": "issue-show",
+            "file": "issue-show.json",
+            "method": "GET",
+            "path": "/api/agent/issues/{id_or_number}",
+            "status": 200,
+            "sha256": "22324eb8cfa40ab4006396acce4fdf44ca581a5b46033d38aa4fcdc31d24675f"
+        },
+        {
+            "name": "issues-list",
+            "file": "issues-list.json",
+            "method": "GET",
+            "path": "/api/agent/issues",
+            "status": 200,
+            "sha256": "aadb2c5564ed41d58eff218c754ff9e866b5dfa934fa33de90054cc9a843c9d0"
+        },
+        {
+            "name": "me",
+            "file": "me.json",
+            "method": "GET",
+            "path": "/api/agent/me",
+            "status": 200,
+            "sha256": "82268541d854551349bc1292bdf7e0773effbecfef9233c1d884307f0d7aab15"
+        },
+        {
+            "name": "me-selected",
+            "file": "me-selected.json",
+            "method": "GET",
+            "path": "/api/agent/me",
+            "status": 200,
+            "sha256": "19177230514ecc4b674aab1fd66245ff14645118ad81fe60f773e7dbbc7754bb"
+        },
+        {
+            "name": "mission-create",
+            "file": "mission-create.json",
+            "method": "POST",
+            "path": "/api/agent/missions",
+            "status": 201,
+            "sha256": "4a59d60ec34e578e6bfe1271efceb3083d56dc8555caa41bbe8a88f95a7c119f"
+        },
+        {
+            "name": "mission-show",
+            "file": "mission-show.json",
+            "method": "GET",
+            "path": "/api/agent/missions/{id_or_number}",
+            "status": 200,
+            "sha256": "75c2583228faf1ea6f81e3b1949d764e3e0065226e078cad4f5ac172c6a07724"
+        },
+        {
+            "name": "missions-list",
+            "file": "missions-list.json",
+            "method": "GET",
+            "path": "/api/agent/missions",
+            "status": 200,
+            "sha256": "31ffc0523e536b22aa875dba4a0b860a6902337e66c8939dbe8693a99710403d"
+        },
+        {
+            "name": "onboarding-scan",
+            "file": "onboarding-scan.json",
+            "method": "POST",
+            "path": "/api/agent/onboarding/scan",
+            "status": 200,
+            "sha256": "3bd11622886e3f35089a9659b1c4de0045f417e2abc3cd6c30ca011912bc4409"
+        },
+        {
+            "name": "orbit-area-link",
+            "file": "orbit-area-link.json",
+            "method": "POST",
+            "path": "/api/agent/orbits/{id_or_slug}/areas",
+            "status": 201,
+            "sha256": "0221361b141d8ac634ba8d1c580389b9ba3e45ec522378fd932b652634f61ce4"
+        },
+        {
+            "name": "orbit-create",
+            "file": "orbit-create.json",
+            "method": "POST",
+            "path": "/api/agent/orbits",
+            "status": 201,
+            "sha256": "40c06f9d920214fbdb172cced598d22e4318b52894eefd1f3de826a9a5f75ad9"
+        },
+        {
+            "name": "orbit-dependency",
+            "file": "orbit-dependency.json",
+            "method": "POST",
+            "path": "/api/agent/orbits/{id_or_slug}/dependencies",
+            "status": 201,
+            "sha256": "0221361b141d8ac634ba8d1c580389b9ba3e45ec522378fd932b652634f61ce4"
+        },
+        {
+            "name": "orbit-items",
+            "file": "orbit-items.json",
+            "method": "GET",
+            "path": "/api/agent/orbits/{id_or_slug}/items",
+            "status": 200,
+            "sha256": "80a7a1905795c4147bc7b226b84592f343fa6baa6f0212b84b357b549ad19a55"
+        },
+        {
+            "name": "orbit-show",
+            "file": "orbit-show.json",
+            "method": "GET",
+            "path": "/api/agent/orbits/{id_or_slug}",
+            "status": 200,
+            "sha256": "7090349ff639a6847bd0adf76340db23f22e7e890bd5206d65841259deb115cd"
+        },
+        {
+            "name": "orbit-update",
+            "file": "orbit-update.json",
+            "method": "PATCH",
+            "path": "/api/agent/orbits/{id_or_slug}",
+            "status": 200,
+            "sha256": "277fa04c663c6d3706d86c487a4b2dcc50c185105ef46c5d474f64a6bcc2961f"
+        },
+        {
+            "name": "orbits-list",
+            "file": "orbits-list.json",
+            "method": "GET",
+            "path": "/api/agent/orbits",
+            "status": 200,
+            "sha256": "91e119820399eace8667348dc9333693c4b2ca2647ea7774b7b2f75f37f511ab"
+        },
+        {
+            "name": "prompt-import-docs",
+            "file": "prompt-import-docs.json",
+            "method": "GET",
+            "path": "/api/agent/prompts/import-docs",
+            "status": 200,
+            "sha256": "563802a0370caf298d7d26200c6abf3585f5ab09aea015a53b6fbfddcfb3b0c0"
+        },
+        {
+            "name": "prompt-work-on-next-task",
+            "file": "prompt-work-on-next-task.json",
+            "method": "GET",
+            "path": "/api/agent/prompts/work-on-next-task",
+            "status": 200,
+            "sha256": "850eadf3e74be8ee123450d0a185be03f5e53add5dfc1bbf51abef9ce2296ffb"
+        },
+        {
+            "name": "prompt-work-on-next-task-empty",
+            "file": "prompt-work-on-next-task-empty.json",
+            "method": "GET",
+            "path": "/api/agent/prompts/work-on-next-task",
+            "status": 200,
+            "sha256": "7d86720f4bff389bf6525b4dc6c6e4bd195687e2468a02fea577333c44a0b5f0"
+        },
+        {
+            "name": "task-after-split",
+            "file": "task-after-split.json",
+            "method": "GET",
+            "path": "/api/agent/tasks/{task_id}",
+            "status": 200,
+            "sha256": "a1815ac1b368c3a33fcad8dc5d06fcee64eb8a2b468bee46fd6a13d595976091"
+        },
+        {
+            "name": "task-assign",
+            "file": "task-assign.json",
+            "method": "PATCH",
+            "path": "/api/agent/tasks/{task_id}/assign",
+            "status": 200,
+            "sha256": "25af669a8b2834ffdedde62c79ba2b6f182181a10bbb96bfa29e2cf9a25bda88"
+        },
+        {
+            "name": "task-by-number",
+            "file": "task-by-number.json",
+            "method": "GET",
+            "path": "/api/agent/tasks/by-number/{task_number}",
+            "status": 200,
+            "sha256": "aa71b590be2a1212e4bc465a451fe2a0a468cb5b8a4dfd77693f004f1af32d8c"
+        },
+        {
+            "name": "task-create",
+            "file": "task-create.json",
+            "method": "POST",
+            "path": "/api/agent/tasks",
+            "status": 201,
+            "sha256": "b7185b73dfb9fd9f1987bcebeec634bc1f4dbe18b1435572802bb838804d500a"
+        },
+        {
+            "name": "task-create-part-of",
+            "file": "task-create-part-of.json",
+            "method": "POST",
+            "path": "/api/agent/tasks",
+            "status": 201,
+            "sha256": "6cd0862d06a1b6637ee87ad25e3a82661eae5c192bf4321541ffe3d0fc3d3bae"
+        },
+        {
+            "name": "task-create-under-intent",
+            "file": "task-create-under-intent.json",
+            "method": "POST",
+            "path": "/api/agent/tasks",
+            "status": 201,
+            "sha256": "0ceea551350e18b221ab5bc7aaa0b1d067feeb1909e971c71972bc0b457ebc69"
+        },
+        {
+            "name": "task-dependencies",
+            "file": "task-dependencies.json",
+            "method": "GET",
+            "path": "/api/agent/tasks/{task_id}",
+            "status": 200,
+            "sha256": "edee7004e5776a05bfdab1e4f09a30bcb63f5fd5e2046be0b813ea098a08dcd6"
+        },
+        {
+            "name": "task-edit-content",
+            "file": "task-edit-content.json",
+            "method": "PATCH",
+            "path": "/api/agent/tasks/{task_id}/content",
+            "status": 200,
+            "sha256": "ed96d14dc2529852dc4956845f39ca5981db59babfff10d82abd3d1e07b7873e"
+        },
+        {
+            "name": "task-show",
+            "file": "task-show.json",
+            "method": "GET",
+            "path": "/api/agent/tasks/{task_id}",
+            "status": 200,
+            "sha256": "372ee2f28a8f738d96b4b7b59bcde52e523af5282657aa26ba660d7f6c0093f7"
+        },
+        {
+            "name": "task-split",
+            "file": "task-split.json",
+            "method": "POST",
+            "path": "/api/agent/tasks/{parent_task_id}/split",
+            "status": 201,
+            "sha256": "907440e07c4efc2fddd1a8c75bf7d2c9a88e947de878447b3173062cd780645e"
+        },
+        {
+            "name": "task-split-alias",
+            "file": "task-split-alias.json",
+            "method": "POST",
+            "path": "/api/agent/tasks/{parent_task_id}/subtasks",
+            "status": 201,
+            "sha256": "907440e07c4efc2fddd1a8c75bf7d2c9a88e947de878447b3173062cd780645e"
+        },
+        {
+            "name": "task-update-status",
+            "file": "task-update-status.json",
+            "method": "PATCH",
+            "path": "/api/agent/tasks/{task_id}/status",
+            "status": 200,
+            "sha256": "205004181f827878d21e4c6dc9c19e9e2ff3f96bf97269dd9761484e4a824293"
+        },
+        {
+            "name": "task-update-status-close",
+            "file": "task-update-status-close.json",
+            "method": "PATCH",
+            "path": "/api/agent/tasks/{task_id}/status",
+            "status": 200,
+            "sha256": "5e9058296030c8568ef09b5b59ade5ab47a7edc52e4348619b84fab8acf42c67"
+        },
+        {
+            "name": "task-update-status-close-late-log",
+            "file": "task-update-status-close-late-log.json",
+            "method": "PATCH",
+            "path": "/api/agent/tasks/{task_id}/status",
+            "status": 200,
+            "sha256": "4e40eb5f882a577ce7300651ed29b074064f3cfb30ab7e466788501b364325b5"
+        },
+        {
+            "name": "tasks-list",
+            "file": "tasks-list.json",
+            "method": "GET",
+            "path": "/api/agent/tasks",
+            "status": 200,
+            "sha256": "747eb8a7f6985450d518271d55f39522377c057ce281861d4ddc472ee6184ecc"
+        },
+        {
+            "name": "vibe-delete",
+            "file": "vibe-delete.json",
+            "method": "DELETE",
+            "path": "/api/agent/vibes/{id}",
+            "status": 200,
+            "sha256": "b541eb67769bddd63a4d1dab67f2e0a793cd2248bc46d5c9d99c914a65da8158"
+        },
+        {
+            "name": "vibe-show",
+            "file": "vibe-show.json",
+            "method": "GET",
+            "path": "/api/agent/vibes/{id}",
+            "status": 200,
+            "sha256": "af4ed60395c2229a85809a3bd970ca64c3f9409db7ce38b9f4f43d01abf9fa7f"
+        },
+        {
+            "name": "vibes-list",
+            "file": "vibes-list.json",
+            "method": "GET",
+            "path": "/api/agent/vibes",
+            "status": 200,
+            "sha256": "297cb4ba081b1d03cdf3cc45d0652574390ab7d3a0cedaecdfef7223472ec384"
+        },
+        {
+            "name": "workspaces-store",
+            "file": "workspaces-store.json",
+            "method": "POST",
+            "path": "/api/agent/workspaces",
+            "status": 201,
+            "sha256": "c9ad3a2422a2f7c772cfde0ec290ab071a143a051eea7303cc7e2bb8bd76ed3a"
+        }
+    ]
+}

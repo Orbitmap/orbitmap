@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "DOCUMENT_ARCHIVED",
+        "message": "Document is archived — change its status back with PATCH /documents/{ref}/status before editing.",
+        "status": 409
+    }
+}

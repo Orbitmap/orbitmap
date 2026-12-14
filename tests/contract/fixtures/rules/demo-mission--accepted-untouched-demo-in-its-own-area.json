@@ -1,0 +1,32 @@
+{
+    "name": "demo-mission--accepted-untouched-demo-in-its-own-area",
+    "rule": "demo_mission",
+    "verdict": "accepted",
+    "summary": "In the demo's own area, with the demo untouched, the rule names the mission, the FIRST demo intent, the area and both documents.",
+    "state": {
+        "areas": [
+            {
+                "ref": "demo_area",
+                "slug": "doctor-booking-demo"
+            }
+        ],
+        "demo": {
+            "area": "demo_area"
+        }
+    },
+    "request": {
+        "method": "GET",
+        "path": "/api/agent/context",
+        "area": "demo_area"
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": {
+            "rule": "demo_mission",
+            "text": "Instructions (demo mission):\n  This workspace holds a prepared demo — mission MS-<code>, three intents, none started.\n  It is not the user's own work; it exists so they can see the loop on something harmless.\n\n  1. Read both documents before saying anything. They are the whole product,\n     and you propose nothing outside them:\n       `orbitmap doc demo-booking-app-architecture-and-constraints`\n       `orbitmap doc demo-booking-app-domain-and-api`\n  2. Say in two sentences what the demo is: a tiny doctor-booking app, grown in three\n     intents, on Node alone, nothing installed.\n  3. Propose working on IN-<code> first, then run the brainstorm gate on it — outcome lines\n     drawn from the two documents, agreed by the user — and go on to design, plan and build,\n     one gate at a time, nothing skipped.\n  4. Before the first task builds anything, from the workspace root:\n       `mkdir doctor-booking-demo && git -C doctor-booking-demo init`\n       `orbitmap map-area doctor-booking-demo ./doctor-booking-demo`\n     The app lives in that folder only."
+        },
+        "authored_logs": [],
+        "after": []
+    }
+}

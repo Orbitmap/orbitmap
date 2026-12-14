@@ -1,0 +1,10 @@
+{
+    "error": {
+        "code": "INSUFFICIENT_WORKSPACE_ROLE",
+        "message": "Cannot perform write operations (create, edit, update status, log work) in workspace 'Restricted Golden Workspace'. Your owner's highest role across the areas of this workspace is 'viewer', which requires at least 'editor'.",
+        "status": 403,
+        "required_role": "editor",
+        "current_role": "viewer",
+        "suggestion": "Ask a workspace admin to upgrade your owner's role to 'editor' or higher in one of this workspace's areas."
+    }
+}

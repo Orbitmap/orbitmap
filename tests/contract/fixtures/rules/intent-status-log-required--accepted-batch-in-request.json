@@ -1,0 +1,59 @@
+{
+    "name": "intent-status-log-required--accepted-batch-in-request",
+    "rule": "INTENT_STATUS_LOG_REQUIRED",
+    "verdict": "accepted",
+    "summary": "logs[] in the request satisfies the gate; the entries and the transition line are written.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "design",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/intents/{intent}",
+        "body": {
+            "status": "plan",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Outcome agreed with the user for this phase."
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": {
+            "rule": "phase_validation",
+            "text": "Instructions (phase validation):\n  IN-<code> moved design → plan. Record the approach chosen and the alternatives rejected.\n  Validate the phase you just closed, using your session context and the work log\n  written since the last validation.\n\n  1. Reconcile — do outcome, design and plan still match what was decided — in\n     the log and in your session? Update whichever has fallen behind.\n  2. Summarise — log the closed phase's team-level decisions as ONE entry, holding\n     only what a teammate would need: orbitmap log IN-<code> \"Design: …\" --type decision\n  3. Roll up — log a short phase summary on mission (none — skip this step), naming the transition.\n  4. Record the check — orbitmap log IN-<code> \"Phase design validated: …\"\n\n  Write all of this in English. Keep replying to the user in the session's language.\n\n  If you cannot do any of these honestly from the data you have, do NOT invent it —\n  log what is missing and move on.\n\n  design has no Summary section — start the field with \"# Summary\" and a paragraph\n  that sums up the whole field."
+        },
+        "authored_logs": {
+            "intent": [
+                {
+                    "type": "decision",
+                    "content": "Outcome agreed with the user for this phase.",
+                    "metadata": []
+                },
+                {
+                    "type": "status_change",
+                    "content": "Status changed from design to plan by GoldenAgent.",
+                    "metadata": {
+                        "to": "plan",
+                        "from": "design"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "intent": {
+                "status": "plan"
+            }
+        }
+    }
+}

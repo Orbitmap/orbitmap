@@ -1,0 +1,18 @@
+{
+    "data": {
+        "id": "<id>",
+        "issue_number": "<number>",
+        "display_number": "IS-<code>",
+        "area_id": "<id>",
+        "area": {
+            "id": "<id>",
+            "slug": "<slug>",
+            "name": "Golden Test Area"
+        },
+        "title": "Golden Issue",
+        "status": "open",
+        "severity": "medium",
+        "intent_id": null,
+        "created": true
+    }
+}

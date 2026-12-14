@@ -1,0 +1,32 @@
+{
+    "name": "idea-status-map--accepted-pending-to-accepted",
+    "rule": "INVALID_STATUS_TRANSITION",
+    "verdict": "accepted",
+    "summary": "An allowed edge. Ideas carry no work log, so nothing is written.",
+    "state": {
+        "ideas": [
+            {
+                "ref": "idea",
+                "status": "pending"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/ideas/{idea}/status",
+        "body": {
+            "status": "accepted"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "idea": {
+                "status": "accepted"
+            }
+        }
+    }
+}

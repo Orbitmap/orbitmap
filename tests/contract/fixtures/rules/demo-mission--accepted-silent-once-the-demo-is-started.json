@@ -1,0 +1,30 @@
+{
+    "name": "demo-mission--accepted-silent-once-the-demo-is-started",
+    "rule": "demo_mission",
+    "verdict": "accepted",
+    "summary": "Once the first demo intent has left new, the user is mid-gate: no instructions.",
+    "state": {
+        "areas": [
+            {
+                "ref": "demo_area",
+                "slug": "doctor-booking-demo"
+            }
+        ],
+        "demo": {
+            "area": "demo_area",
+            "started": true
+        }
+    },
+    "request": {
+        "method": "GET",
+        "path": "/api/agent/context",
+        "area": "demo_area"
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": [],
+        "after": []
+    }
+}

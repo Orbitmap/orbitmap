@@ -1,0 +1,20 @@
+{
+    "data": {
+        "id": "<id>",
+        "vibe_number": "<number>",
+        "display_number": "VB-<code>",
+        "area_id": "<id>",
+        "type": "decision",
+        "title": "Detailed Vibe",
+        "content": "A vibe with full detail for contract testing.",
+        "metadata": [],
+        "author": {
+            "type": "agent",
+            "id": "<id>",
+            "name": "GoldenAgent"
+        },
+        "task": null,
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>"
+    }
+}

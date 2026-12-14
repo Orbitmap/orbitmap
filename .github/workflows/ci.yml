@@ -1,0 +1,105 @@
+name: CI
+
+# Runs on every pull request, forks included: `pull_request` gives a fork's code a read-only token
+# and no secrets. Never switch to the trigger that runs with the base repository's rights.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request makes the running checks of the older one moot.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Build and the whole offline suite, the consumer contract tests included, on the oldest Node
+  # `engines` allows and the newest LTS. It also runs tests/postgres-connection.test.ts against the
+  # built CLI (CI=true makes a missing dist/ fail): the CLI starts without loading pg.
+  verify:
+    name: verify (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      # the Postgres tests fail without a server when CI=true; they have their own job
+      - run: npm run verify -- --exclude 'tests/pg/**'
+
+  # A newcomer's path: the packed package, an empty HOME, the README's commands as printed.
+  quickstart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build && npm pack
+      - name: Run the README quickstart with the packed CLI
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/p" ./orbitmap-*.tgz
+          mkdir "$RUNNER_TEMP/home" "$RUNNER_TEMP/project"
+          cd "$RUNNER_TEMP/project"
+          HOME="$RUNNER_TEMP/home" node "$GITHUB_WORKSPACE/scripts/run-readme-quickstart.mjs" \
+            --bin "$RUNNER_TEMP/p/bin/orbitmap" --readme "$GITHUB_WORKSPACE/README.md"
+
+  # Postgres mode (ADR 0005) against a real server. The service's superuser is what the suite needs:
+  # each test file makes and drops its own database and login roles. CI=true makes an unreachable
+  # database FAIL instead of skipping.
+  #
+  # The whole suite runs on the newest PostgreSQL release. On the supported floor (13) only the
+  # files whose code paths branch on the server version run: the member-role and membership rules
+  # (ADMIN-only membership and `WITH INHERIT` from 16, the grantor of a membership in team removal),
+  # `idle_session_timeout` (14+) in pg-connection, and the 42601 / 428C9 error of a generated column.
+  postgres:
+    name: postgres (PostgreSQL ${{ matrix.pg }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pg: 19 # the newest release: the whole suite
+            files: ''
+          - pg: 13 # the supported floor (ADR 0005): the version-dependent files
+            files: >-
+              tests/pg/security-
+              tests/pg/migrations
+              tests/pg/member-access
+              tests/pg/own-role
+              tests/pg/pg-init-team
+              tests/pg/pg-connection
+    services:
+      postgres:
+        image: postgres:${{ matrix.pg }}
+        env:
+          POSTGRES_PASSWORD: ci-throwaway-pw-7Kq2
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      ORBITMAP_TEST_DATABASE_URL: postgres://postgres:ci-throwaway-pw-7Kq2@localhost:5432/postgres?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # positional arguments replace the default `tests/pg` (see scripts/test-pg.mjs)
+      - run: npm run test:pg -- ${{ matrix.files }}

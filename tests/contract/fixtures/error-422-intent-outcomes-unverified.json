@@ -1,0 +1,15 @@
+{
+    "error": {
+        "code": "INTENT_OUTCOMES_UNVERIFIED",
+        "message": "Intent has 2 outcome line(s) neither verified (✅) nor struck through with a reason — refusing to set status 'done'. Verify each against what shipped and mark it, or strike it with a reason, then retry.",
+        "status": 422,
+        "lines": [
+            1,
+            2
+        ]
+    },
+    "instructions": {
+        "rule": "intent_outcomes_unverified",
+        "text": "Instructions (intent outcomes unverified):\n  IN-<code> was NOT moved to done — these outcome lines are neither verified (✅) nor\n  struck through with a reason:\n  - line 1\n  - line 2\n\n  Verify each against what shipped and append ✅, or strike it through as\n  ~~line~~ ❌ dropped: <reason> — never delete a line. Then retry the same status change."
+    }
+}

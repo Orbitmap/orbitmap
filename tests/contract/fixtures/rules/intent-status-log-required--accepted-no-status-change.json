@@ -1,0 +1,34 @@
+{
+    "name": "intent-status-log-required--accepted-no-status-change",
+    "rule": "INTENT_STATUS_LOG_REQUIRED",
+    "verdict": "accepted",
+    "summary": "An update that changes no status needs no entry and carries no instructions.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "design",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/intents/{intent}",
+        "body": {
+            "name": "Renamed intent"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "intent": {
+                "status": "design"
+            }
+        }
+    }
+}

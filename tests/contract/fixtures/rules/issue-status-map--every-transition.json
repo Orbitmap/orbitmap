@@ -1,0 +1,74 @@
+{
+    "name": "issue-status-map--every-transition",
+    "rule": "INVALID_TRANSITION",
+    "verdict": "matrix",
+    "summary": "The verdict of PATCH /issues/{issue}/status for every from-status to every to-status; a resolution is always supplied, so only the map itself decides.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "<from>"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/issues/{issue}/status",
+        "body": {
+            "status": "<to>",
+            "resolution": "Resolution given for the status map."
+        }
+    },
+    "expect": {
+        "matrix": {
+            "open": {
+                "open": "INVALID_TRANSITION",
+                "investigating": "accepted",
+                "backlog": "accepted",
+                "resolved": "accepted",
+                "wont_fix": "accepted",
+                "duplicate": "accepted"
+            },
+            "investigating": {
+                "open": "accepted",
+                "investigating": "INVALID_TRANSITION",
+                "backlog": "accepted",
+                "resolved": "accepted",
+                "wont_fix": "accepted",
+                "duplicate": "accepted"
+            },
+            "backlog": {
+                "open": "accepted",
+                "investigating": "accepted",
+                "backlog": "INVALID_TRANSITION",
+                "resolved": "INVALID_TRANSITION",
+                "wont_fix": "accepted",
+                "duplicate": "accepted"
+            },
+            "resolved": {
+                "open": "accepted",
+                "investigating": "INVALID_TRANSITION",
+                "backlog": "INVALID_TRANSITION",
+                "resolved": "accepted",
+                "wont_fix": "INVALID_TRANSITION",
+                "duplicate": "INVALID_TRANSITION"
+            },
+            "wont_fix": {
+                "open": "accepted",
+                "investigating": "INVALID_TRANSITION",
+                "backlog": "INVALID_TRANSITION",
+                "resolved": "INVALID_TRANSITION",
+                "wont_fix": "INVALID_TRANSITION",
+                "duplicate": "INVALID_TRANSITION"
+            },
+            "duplicate": {
+                "open": "accepted",
+                "investigating": "INVALID_TRANSITION",
+                "backlog": "INVALID_TRANSITION",
+                "resolved": "INVALID_TRANSITION",
+                "wont_fix": "INVALID_TRANSITION",
+                "duplicate": "INVALID_TRANSITION"
+            }
+        }
+    }
+}

@@ -1,0 +1,51 @@
+{
+    "data": [
+        {
+            "id": "<id>",
+            "intent_number": "<number>",
+            "display_number": "IN-<code>",
+            "name": "Alpha Intent",
+            "outcome": "First intent for contract testing.",
+            "outcomes_summary": null,
+            "design": "Design notes for the first intent in contract testing.",
+            "plan": "Plan notes for the first intent in contract testing.",
+            "status": "design",
+            "roadmap_priority": "parking lot",
+            "workspace_id": "<id>",
+            "orbit_id": null,
+            "mission_id": null,
+            "assigned_user_id": null,
+            "assigned_agent_id": null,
+            "created_by": {
+                "type": "agent",
+                "id": "<id>",
+                "name": "GoldenAgent"
+            },
+            "metadata": [],
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "last_log_id": null
+        }
+    ],
+    "meta": {
+        "count": 1,
+        "total": 1,
+        "next_cursor": null,
+        "per_area": [],
+        "applied_filters": {
+            "areas": null,
+            "status": "new,design,plan,build,in_review",
+            "hidden_by_status": 0,
+            "assignee": null,
+            "intent": null,
+            "mission": null,
+            "limit": 30
+        },
+        "scope": "workspace",
+        "workspace": {
+            "id": "<id>",
+            "slug": "<slug>",
+            "name": "Golden Test Workspace"
+        }
+    }
+}

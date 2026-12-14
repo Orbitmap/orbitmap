@@ -1,0 +1,38 @@
+{
+    "name": "issue-status-map--refused-resolved-to-investigating",
+    "rule": "INVALID_TRANSITION",
+    "verdict": "refused",
+    "summary": "A closed issue can only be reopened (to open); the refusal lists the allowed targets.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "resolved"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/issues/{issue}/status",
+        "body": {
+            "status": "investigating"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "INVALID_TRANSITION",
+            "message": "Cannot transition issue from 'resolved' to 'investigating'. Allowed: open",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "issue": {
+                "status": "resolved",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

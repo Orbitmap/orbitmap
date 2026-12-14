@@ -1,0 +1,61 @@
+{
+    "name": "mission-already-active--accepted-no-other-active",
+    "rule": "MISSION_ALREADY_ACTIVE",
+    "verdict": "accepted",
+    "summary": "With no other active mission the start goes through.",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "new"
+            },
+            {
+                "ref": "mission_b",
+                "status": "completed"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/missions/{mission}/status",
+        "body": {
+            "status": "active",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Starting the mission."
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "mission": [
+                {
+                    "type": "decision",
+                    "content": "Starting the mission.",
+                    "metadata": []
+                },
+                {
+                    "type": "status_change",
+                    "content": "Status changed from new to active by GoldenAgent.",
+                    "metadata": {
+                        "to": "active",
+                        "from": "new"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "mission": {
+                "status": "active"
+            },
+            "mission_b": {
+                "status": "completed"
+            }
+        }
+    }
+}

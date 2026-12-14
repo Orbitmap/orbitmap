@@ -1,0 +1,44 @@
+{
+    "name": "status-change-entry--accepted-task-delivery-only",
+    "rule": "status_change_entry",
+    "verdict": "accepted",
+    "summary": "A delivery-only update on a task is not a status change: the entry says \"Delivery status set to ...\" with {delivery_to} metadata.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "in_review"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/tasks/{task}/status",
+        "body": {
+            "delivery_status": "merged"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "task": [
+                {
+                    "type": "status_change",
+                    "content": "Delivery status set to 'merged' by GoldenAgent.",
+                    "metadata": {
+                        "delivery_to": "merged"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "task": {
+                "status": "in_review",
+                "delivery_status": "merged",
+                "intent": null
+            }
+        }
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "data": {
+        "id": "<id>",
+        "intent_number": "<number>",
+        "display_number": "IN-<code>",
+        "name": "Golden Intent",
+        "outcome": "An intent created for golden snapshot testing.",
+        "outcomes_summary": null,
+        "design": "A design created for golden snapshot testing.",
+        "plan": "A plan created for golden snapshot testing.",
+        "status": "new",
+        "roadmap_priority": null,
+        "workspace_id": "<id>",
+        "orbit_id": null,
+        "mission_id": null,
+        "assigned_user_id": null,
+        "assigned_agent_id": null,
+        "created_by": {
+            "type": "agent",
+            "id": "<id>",
+            "name": "GoldenAgent"
+        },
+        "metadata": [],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "last_log_id": null,
+        "bundle": {
+            "available_docs": [],
+            "workspace_knowledge": [],
+            "orbit_docs": [],
+            "mission": null,
+            "siblings": [],
+            "items": []
+        }
+    }
+}

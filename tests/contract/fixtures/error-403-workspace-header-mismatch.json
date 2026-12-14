@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "ACCESS_DENIED",
+        "message": "Agent does not have access to this workspace.",
+        "status": 403
+    }
+}

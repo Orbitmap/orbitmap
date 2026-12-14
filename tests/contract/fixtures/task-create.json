@@ -1,0 +1,21 @@
+{
+    "data": {
+        "task_id": "<id>",
+        "area_id": "<id>",
+        "title": "Golden Contract Task",
+        "status": "backlog",
+        "priority": "medium",
+        "task_number": "<number>",
+        "display_number": "TS-<code>",
+        "agent_id": "<id>",
+        "intent_id": null,
+        "created": true,
+        "linked": {
+            "intent": null,
+            "mission": null,
+            "orbit": null
+        },
+        "source_issue_linked": false,
+        "source_issue_number": null
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "data": {
+        "document_id": "<id>",
+        "slug": "<slug>",
+        "status": "archived",
+        "version": 4,
+        "updated": true
+    }
+}

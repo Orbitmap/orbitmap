@@ -1,0 +1,19 @@
+{
+    "data": [
+        {
+            "id": "<id>",
+            "name": "Alpha Orbit",
+            "description": "First orbit for contract testing.",
+            "slug": "<slug>",
+            "status": "active",
+            "color": null,
+            "workspace_id": "<id>",
+            "sort_order": 1,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+        }
+    ],
+    "meta": {
+        "count": 1
+    }
+}

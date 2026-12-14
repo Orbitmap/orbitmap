@@ -1,0 +1,39 @@
+{
+    "name": "work-log-content-too-short--refused-on-task",
+    "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+    "verdict": "refused",
+    "summary": "The same floor applies to a task log.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "in_progress"
+            }
+        ]
+    },
+    "request": {
+        "method": "POST",
+        "path": "/api/agent/tasks/{task}/logs",
+        "body": {
+            "type": "note",
+            "content": "test"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "WORK_LOG_CONTENT_TOO_SHORT",
+            "message": "The work log entry was rejected: content is 4 characters, the minimum is 15. Say what you actually did — what changed, what you decided, or what is blocking you.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "task": {
+                "status": "in_progress",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

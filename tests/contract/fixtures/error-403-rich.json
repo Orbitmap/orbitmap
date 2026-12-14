@@ -1,0 +1,10 @@
+{
+    "error": {
+        "code": "INSUFFICIENT_AREA_ROLE",
+        "message": "Cannot perform management operations (create tasks, assign, manage orbits) in area 'Restricted Test Project'. Your owner has 'viewer' role which requires at least 'manager'.",
+        "status": 403,
+        "required_role": "manager",
+        "current_role": "viewer",
+        "suggestion": "Ask an area admin to upgrade your owner's role to 'manager' or higher."
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "CROSS_WORKSPACE",
+        "message": "Area 'sibling-golden-area' belongs to workspace 'sibling-golden-workspace', but document 'contract-cross-workspace-document' is tenanted in workspace 'golden-test-workspace'. A document can only be shared with areas of its own workspace — the account is the same, the workspace is not.",
+        "status": 422
+    }
+}

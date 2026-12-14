@@ -1,0 +1,31 @@
+{
+    "data": {
+        "task_id": "<id>",
+        "area_id": "<id>",
+        "title": "Golden Contract Task Under Intent",
+        "status": "backlog",
+        "priority": "medium",
+        "task_number": "<number>",
+        "display_number": "TS-<code>",
+        "agent_id": "<id>",
+        "intent_id": "<id>",
+        "created": true,
+        "linked": {
+            "intent": {
+                "id": "<id>",
+                "number": "IN-<code>",
+                "name": "Golden Contract Intent",
+                "source": "requested"
+            },
+            "mission": null,
+            "orbit": {
+                "id": "<id>",
+                "slug": "<slug>",
+                "name": "Golden Contract Orbit",
+                "source": "inherited_from_intent"
+            }
+        },
+        "source_issue_linked": false,
+        "source_issue_number": null
+    }
+}

@@ -1,0 +1,39 @@
+{
+    "name": "issue-delivery-requires-resolved--refused-delivery-on-open-issue",
+    "rule": "ISSUE_DELIVERY_REQUIRES_RESOLVED",
+    "verdict": "refused",
+    "summary": "A non-null delivery_status is only accepted together with status resolved.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "open"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/issues/{issue}/status",
+        "body": {
+            "status": "investigating",
+            "delivery_status": "on_branch"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "delivery_status requires status resolved",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "issue": {
+                "status": "open",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "name": "mission-archive-requires-completed--refused-from-active",
+    "rule": "MISSION_ARCHIVE_REQUIRES_COMPLETED",
+    "verdict": "refused",
+    "summary": "Only a completed mission can be archived.",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "active",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/missions/{mission}/status",
+        "body": {
+            "status": "archived",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Archiving the mission."
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "MISSION_ARCHIVE_REQUIRES_COMPLETED",
+            "message": "A mission can only be archived once it is completed (current status: active).",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "mission": {
+                "status": "active"
+            }
+        }
+    }
+}

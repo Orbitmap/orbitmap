@@ -1,0 +1,8 @@
+{
+    "data": {
+        "log_id": "<id>",
+        "issue_id": "<id>",
+        "type": "decision",
+        "logged": true
+    }
+}

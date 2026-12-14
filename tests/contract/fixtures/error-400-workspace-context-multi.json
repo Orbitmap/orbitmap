@@ -1,0 +1,25 @@
+{
+    "error": {
+        "code": "WORKSPACE_CONTEXT_REQUIRED",
+        "message": "This agent works in several workspaces. Name one with the X-Orbitmap-Workspace header.",
+        "status": 400,
+        "details": {
+            "workspaces": [
+                {
+                    "id": "<id>",
+                    "slug": "<slug>",
+                    "name": "Golden Test Workspace"
+                },
+                {
+                    "id": "<id>",
+                    "slug": "<slug>",
+                    "name": "Second Golden Workspace"
+                }
+            ],
+            "workspace_slugs": [
+                "golden-test-workspace",
+                "second-golden-workspace"
+            ]
+        }
+    }
+}

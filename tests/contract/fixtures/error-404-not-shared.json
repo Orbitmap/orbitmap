@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "NOT_SHARED",
+        "message": "Document 'contract-not-shared-document' is not shared with area 'golden-detached-area' — it is attached to area(s) 'golden-test-area'. There is nothing to detach.",
+        "status": 404
+    }
+}

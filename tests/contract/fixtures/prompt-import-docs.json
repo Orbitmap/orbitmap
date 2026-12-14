@@ -1,0 +1,5 @@
+{
+    "data": {
+        "content": "You are **GoldenAgent** on area **Golden Test Area**.\n\n## Task: Import documentation\n\nPlease import Markdown files from the local `docs/` directory into OrbitMap.\n\nFor each `.md` file:\n1. Read its content\n2. Determine the document type (spec, architecture, api, guide, decision, changelog, other)\n3. Call `import_document(title, type, content, source_path)` for each file\n4. Report which files were imported successfully\n"
+    }
+}

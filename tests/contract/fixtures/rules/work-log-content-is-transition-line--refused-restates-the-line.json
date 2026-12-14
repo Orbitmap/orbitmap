@@ -1,0 +1,39 @@
+{
+    "name": "work-log-content-is-transition-line--refused-restates-the-line",
+    "rule": "WORK_LOG_CONTENT_IS_TRANSITION_LINE",
+    "verdict": "refused",
+    "summary": "Content that restates \"Status changed from X to Y\" is refused: the server writes that line itself.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "build",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "POST",
+        "path": "/api/agent/intents/{intent}/logs",
+        "body": {
+            "type": "note",
+            "content": "Status changed from design to plan"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "WORK_LOG_CONTENT_IS_TRANSITION_LINE",
+            "message": "The work log entry was rejected: content restates the transition line (\"Status changed from X to Y\"), which the server writes itself. Describe the work behind the transition instead.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "intent": {
+                "status": "build"
+            }
+        }
+    }
+}

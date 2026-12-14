@@ -1,0 +1,56 @@
+name: Postgres scale budget
+
+# 5 000 tasks over a simulated 50 ms link, against the round-trip and byte budget of each command
+# (tests/pg/scale-budget.test.ts). It catches N+1 regressions deterministically, but it is heavy, so
+# it is not part of every pull request: weekly, by hand, and on pull requests that touch the code
+# that decides how many queries a command makes.
+#
+# `pull_request` gives a fork's code a read-only token and no secrets. Never switch to the trigger
+# that runs with the base repository's rights.
+on:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays, 04:17 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/adapters/postgres/**'
+      - 'src/adapters/local/**'
+      - 'migrations/**'
+      # the budget itself and this workflow
+      - 'tests/pg/scale-budget.test.ts'
+      - 'tests/pg/latency-proxy.ts'
+      - '.github/workflows/scale-budget.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scale-budget-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scale:
+    name: scale and latency budget (PostgreSQL 19)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_PASSWORD: ci-throwaway-pw-7Kq2
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      ORBITMAP_TEST_DATABASE_URL: postgres://postgres:ci-throwaway-pw-7Kq2@localhost:5432/postgres?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:pg:scale

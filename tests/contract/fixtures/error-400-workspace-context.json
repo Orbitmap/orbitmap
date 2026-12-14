@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "WORKSPACE_CONTEXT_REQUIRED",
+        "message": "Workspace context is required. Set the X-Orbitmap-Workspace header (workspace UUID or slug), or provide an area context via the X-Orbitmap-Area header or the area_id parameter.",
+        "status": 400
+    }
+}

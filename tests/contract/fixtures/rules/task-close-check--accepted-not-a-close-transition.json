@@ -1,0 +1,46 @@
+{
+    "name": "task-close-check--accepted-not-a-close-transition",
+    "rule": "task_close_check",
+    "verdict": "accepted",
+    "summary": "A transition that is not into in_review/done carries no instructions.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "todo",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/tasks/{task}/status",
+        "body": {
+            "status": "in_progress"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "task": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from todo to in_progress by GoldenAgent.",
+                    "metadata": {
+                        "to": "in_progress",
+                        "from": "todo"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "task": {
+                "status": "in_progress",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

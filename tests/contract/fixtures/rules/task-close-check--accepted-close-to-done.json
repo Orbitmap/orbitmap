@@ -1,0 +1,64 @@
+{
+    "name": "task-close-check--accepted-close-to-done",
+    "rule": "task_close_check",
+    "verdict": "accepted",
+    "summary": "The check also runs for a transition into done and names the target status.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "in_review",
+                "logs": [
+                    {
+                        "type": "status_change",
+                        "content": "Status changed from todo to in_progress by GoldenAgent.",
+                        "seconds_ago": 2400,
+                        "metadata": {
+                            "from": "todo",
+                            "to": "in_progress"
+                        }
+                    },
+                    {
+                        "type": "note",
+                        "content": "Mapped the failing call sites during the work.",
+                        "seconds_ago": 1200
+                    }
+                ]
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/tasks/{task}/status",
+        "body": {
+            "status": "done"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": {
+            "rule": "task_close_check",
+            "text": "Instructions (task close check):\n  TS-<code> moved to done, but its close-out record has gaps — fix them now:\n  - No closing code_change since in_progress — log what shipped before\n    finishing: orbitmap log TS-<code> \"…\" --type code_change\n  - The delivery status is not set — set it:\n    orbitmap status TS-<code> done --delivery <on_branch|merged|released>"
+        },
+        "authored_logs": {
+            "task": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from in_review to done by GoldenAgent.",
+                    "metadata": {
+                        "to": "done",
+                        "from": "in_review"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "task": {
+                "status": "done",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

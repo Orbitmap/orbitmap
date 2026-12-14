@@ -1,0 +1,10 @@
+{
+    "data": {
+        "document_id": "<id>",
+        "slug": "<slug>",
+        "version": 1,
+        "status": "published",
+        "imported": true,
+        "_workspace": false
+    }
+}

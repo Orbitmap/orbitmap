@@ -1,0 +1,39 @@
+{
+    "name": "work-log-content-too-short--refused-on-issue",
+    "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+    "verdict": "refused",
+    "summary": "The same floor applies to an issue log.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "open"
+            }
+        ]
+    },
+    "request": {
+        "method": "POST",
+        "path": "/api/agent/issues/{issue}/logs",
+        "body": {
+            "type": "note",
+            "content": "ok"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "WORK_LOG_CONTENT_TOO_SHORT",
+            "message": "The work log entry was rejected: content is 2 characters, the minimum is 15. Say what you actually did — what changed, what you decided, or what is blocking you.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "issue": {
+                "status": "open",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

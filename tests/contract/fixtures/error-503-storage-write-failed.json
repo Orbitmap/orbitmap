@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "STORAGE_WRITE_FAILED",
+        "message": "Document content could not be written to storage. The document is unchanged — retry the update.",
+        "status": 503
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "name": "first-intent--accepted-silent-once-there-is-own-work",
+    "rule": "first_intent",
+    "verdict": "accepted",
+    "summary": "Once the workspace holds an intent of the user's own, the context carries no instructions at all.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "new",
+                "outcome": "An intent with no accepted outcomes list yet."
+            }
+        ]
+    },
+    "request": {
+        "method": "GET",
+        "path": "/api/agent/context"
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "intent": {
+                "status": "new"
+            }
+        }
+    }
+}

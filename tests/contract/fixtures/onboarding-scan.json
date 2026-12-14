@@ -1,0 +1,52 @@
+{
+    "data": {
+        "seeded": true,
+        "area": {
+            "id": "<id>",
+            "name": "doctor-booking-demo",
+            "slug": "<slug>",
+            "description": "Demo: a tiny doctor-booking app, grown one intent at a time.",
+            "git_url": null,
+            "updated_at": "<timestamp>",
+            "role": "member",
+            "workspace": {
+                "id": "<id>",
+                "name": "Golden Test Workspace",
+                "slug": "<slug>"
+            },
+            "_current": false
+        },
+        "mission": {
+            "id": "<id>",
+            "number": "MS-<code>",
+            "name": "Doctor booking demo"
+        },
+        "intents": [
+            {
+                "id": "<id>",
+                "number": "IN-<code>",
+                "name": "See doctors and their free slots"
+            },
+            {
+                "id": "<id>",
+                "number": "IN-<code>",
+                "name": "Book a slot"
+            },
+            {
+                "id": "<id>",
+                "number": "IN-<code>",
+                "name": "Cancel a booking"
+            }
+        ],
+        "documents": [
+            {
+                "id": "<id>",
+                "slug": "<slug>"
+            },
+            {
+                "id": "<id>",
+                "slug": "<slug>"
+            }
+        ]
+    }
+}

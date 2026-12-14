@@ -1,0 +1,758 @@
+{
+    "schema_version": "1.0.0",
+    "description": "OrbitMap rule-case fixtures: for a storage-neutral state and one /api/agent request, the refusal code or guidance text the app answers with and the work-log entries it writes. Consumed by the CLI files-mode rules layer; `state` and `request` are literals, `expect` is normalized with the usual placeholders (see placeholders[]).",
+    "placeholders": [
+        "<id>",
+        "<timestamp>",
+        "<number>",
+        "<code>",
+        "<slug>",
+        "<redacted>",
+        "<path>",
+        "<url>"
+    ],
+    "fixtures": [
+        {
+            "name": "demo-mission--accepted-silent-once-the-demo-is-started",
+            "file": "demo-mission--accepted-silent-once-the-demo-is-started.json",
+            "rule": "demo_mission",
+            "verdict": "accepted",
+            "sha256": "935a7ad2bbef3bd3480fe83ef2e5e3a74a4c9aa182de9dcd3c63e2f21ec868e0"
+        },
+        {
+            "name": "demo-mission--accepted-untouched-demo-in-its-own-area",
+            "file": "demo-mission--accepted-untouched-demo-in-its-own-area.json",
+            "rule": "demo_mission",
+            "verdict": "accepted",
+            "sha256": "ae0b7f6b08343763002b72824db045d3e8f77638fb7cd9340e9ca373df96f63f"
+        },
+        {
+            "name": "first-intent--accepted-empty-workspace",
+            "file": "first-intent--accepted-empty-workspace.json",
+            "rule": "first_intent",
+            "verdict": "accepted",
+            "sha256": "866c1d55887f3efef571213bda3eee0a8a774c37eadf6211140060a4cb35d906"
+        },
+        {
+            "name": "first-intent--accepted-real-area-beats-an-untouched-demo",
+            "file": "first-intent--accepted-real-area-beats-an-untouched-demo.json",
+            "rule": "first_intent",
+            "verdict": "accepted",
+            "sha256": "f4c37455f3c00c652e415899ec402acdee24a18871e2874bf8db9218bafe7461"
+        },
+        {
+            "name": "first-intent--accepted-silent-once-there-is-own-work",
+            "file": "first-intent--accepted-silent-once-there-is-own-work.json",
+            "rule": "first_intent",
+            "verdict": "accepted",
+            "sha256": "336a827f543898a6e2be9bb5ab5af9d31177307813c0fee35859e918db45208c"
+        },
+        {
+            "name": "idea-status-map--accepted-pending-to-accepted",
+            "file": "idea-status-map--accepted-pending-to-accepted.json",
+            "rule": "INVALID_STATUS_TRANSITION",
+            "verdict": "accepted",
+            "sha256": "4d642e24910d291271e7b4bc1916478ef227db3bcdd3d006456043cf3c182119"
+        },
+        {
+            "name": "idea-status-map--every-transition",
+            "file": "idea-status-map--every-transition.json",
+            "rule": "INVALID_STATUS_TRANSITION",
+            "verdict": "matrix",
+            "sha256": "dde750027360f1bb194e1db756a1a3884d147763fed76c65bcbe12c64fc27845"
+        },
+        {
+            "name": "idea-status-map--refused-used-to-accepted",
+            "file": "idea-status-map--refused-used-to-accepted.json",
+            "rule": "INVALID_STATUS_TRANSITION",
+            "verdict": "refused",
+            "sha256": "b0121028248b0b76e9cfc802846f3bbd35a809a285aa5a753653022764725ee0"
+        },
+        {
+            "name": "intent-close-open-items--accepted-cancel",
+            "file": "intent-close-open-items--accepted-cancel.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "accepted",
+            "sha256": "6716e778cf57b093bcc0103de8b1f7b2745443a5fab8bdbf115828de99390d48"
+        },
+        {
+            "name": "intent-close-open-items--accepted-choice-ignored-when-clean",
+            "file": "intent-close-open-items--accepted-choice-ignored-when-clean.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "accepted",
+            "sha256": "2023a1a2eff65acdd55a617cbee4be39e6643feab56907bc514577bfd9fcb437"
+        },
+        {
+            "name": "intent-close-open-items--accepted-clean",
+            "file": "intent-close-open-items--accepted-clean.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "accepted",
+            "sha256": "9567cc28f9d20d19dcee367faf48842a80478b98362a985aa1cc4ef5877824e7"
+        },
+        {
+            "name": "intent-close-open-items--accepted-finished-children-do-not-block",
+            "file": "intent-close-open-items--accepted-finished-children-do-not-block.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "accepted",
+            "sha256": "7c7f7ece7d7e7f9180e5ec565e270147d53a4dd0845b18e404bad736c06ee659"
+        },
+        {
+            "name": "intent-close-open-items--accepted-force",
+            "file": "intent-close-open-items--accepted-force.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "accepted",
+            "sha256": "22b098aa442aa68c62b83e9aa9c49d3dd3fea6c83614e3cf35f6292764c6559f"
+        },
+        {
+            "name": "intent-close-open-items--accepted-relocate",
+            "file": "intent-close-open-items--accepted-relocate.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "accepted",
+            "sha256": "9cfeeb0fa5eb4167b7dc7aa30948719a8d420647762afa0c324212fa0e5f9afb"
+        },
+        {
+            "name": "intent-close-open-items--refused-cancelled",
+            "file": "intent-close-open-items--refused-cancelled.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "refused",
+            "sha256": "86b052ec155222b6d5bf6a522b56f898e69b19c776adec394e66ba4b2bf547d2"
+        },
+        {
+            "name": "intent-close-open-items--refused-done",
+            "file": "intent-close-open-items--refused-done.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "refused",
+            "sha256": "0612484501068fe59201dc4beb30c22f3dd25c1dca8310d28ceb33612d1cf83f"
+        },
+        {
+            "name": "intent-close-open-items--refused-issue-resolved-on-branch",
+            "file": "intent-close-open-items--refused-issue-resolved-on-branch.json",
+            "rule": "INTENT_CLOSE_OPEN_ITEMS",
+            "verdict": "refused",
+            "sha256": "45cf0faf77166cea1bbb11d850427e9d59d6ce6f13c008f121bfb8fab8572b37"
+        },
+        {
+            "name": "intent-outcomes-required--accepted-accepted-list",
+            "file": "intent-outcomes-required--accepted-accepted-list.json",
+            "rule": "INTENT_OUTCOMES_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "7ae4e0ba821edaaa7595d58605601675e05d9a216a9d2867592b010fd5246ff8"
+        },
+        {
+            "name": "intent-outcomes-required--accepted-cancelled-is-exempt",
+            "file": "intent-outcomes-required--accepted-cancelled-is-exempt.json",
+            "rule": "INTENT_OUTCOMES_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "5a5a8b7b44d0e4c00f602aaca02ff3d3ffc9fd45bc6dc6e4f5474bad7dcc30a7"
+        },
+        {
+            "name": "intent-outcomes-required--accepted-list-written-in-the-same-request",
+            "file": "intent-outcomes-required--accepted-list-written-in-the-same-request.json",
+            "rule": "INTENT_OUTCOMES_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "a2981ad7d90c2d9ec2119787ef289c4a77791e91b457d62f730aa20720418cd1"
+        },
+        {
+            "name": "intent-outcomes-required--accepted-not-leaving-new",
+            "file": "intent-outcomes-required--accepted-not-leaving-new.json",
+            "rule": "INTENT_OUTCOMES_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "8ca0e9082290f83080526dc81d7ec6504d68ef36a880c1d12bbedd419ab84eb0"
+        },
+        {
+            "name": "intent-outcomes-required--refused-empty-outcome",
+            "file": "intent-outcomes-required--refused-empty-outcome.json",
+            "rule": "INTENT_OUTCOMES_REQUIRED",
+            "verdict": "refused",
+            "sha256": "7485222ba77c4f3e9a9d3e699a326a0106d0c48399e128cd5e7fefb52d22b02f"
+        },
+        {
+            "name": "intent-outcomes-required--refused-line-without-type",
+            "file": "intent-outcomes-required--refused-line-without-type.json",
+            "rule": "INTENT_OUTCOMES_REQUIRED",
+            "verdict": "refused",
+            "sha256": "d08cb298e1c4e0c6ab306444ce6871ba48d09318a7d6a346ffedd4f4a41f20a7"
+        },
+        {
+            "name": "intent-outcomes-required--refused-no-acceptance-record",
+            "file": "intent-outcomes-required--refused-no-acceptance-record.json",
+            "rule": "INTENT_OUTCOMES_REQUIRED",
+            "verdict": "refused",
+            "sha256": "356bb130ee5eace1d998ebe82d87558abf5c7419378f4f801a169d19d6467c59"
+        },
+        {
+            "name": "intent-outcomes-required--refused-plain-text",
+            "file": "intent-outcomes-required--refused-plain-text.json",
+            "rule": "INTENT_OUTCOMES_REQUIRED",
+            "verdict": "refused",
+            "sha256": "f4c338c1a02df23e42af22b40ba65dfdc3e0cc6b719fe7e1109f3236479e8c02"
+        },
+        {
+            "name": "intent-outcomes-unverified--accepted-all-verified",
+            "file": "intent-outcomes-unverified--accepted-all-verified.json",
+            "rule": "INTENT_OUTCOMES_UNVERIFIED",
+            "verdict": "accepted",
+            "sha256": "2e7f15d767d69afbde6b251bd64630813276195b7a64ec45e8ec1ffc5ae38754"
+        },
+        {
+            "name": "intent-outcomes-unverified--accepted-cancelled-is-exempt",
+            "file": "intent-outcomes-unverified--accepted-cancelled-is-exempt.json",
+            "rule": "INTENT_OUTCOMES_UNVERIFIED",
+            "verdict": "accepted",
+            "sha256": "60fb67d5f7e794a538fb2f0380f8758e758e6454f60ba8a43a373cf33716f1a3"
+        },
+        {
+            "name": "intent-outcomes-unverified--accepted-legacy-field",
+            "file": "intent-outcomes-unverified--accepted-legacy-field.json",
+            "rule": "INTENT_OUTCOMES_UNVERIFIED",
+            "verdict": "accepted",
+            "sha256": "08701c9cad7c8d81557be2d05d6a21f6771702dea4ad2659f2985c97b7903f84"
+        },
+        {
+            "name": "intent-outcomes-unverified--accepted-struck-with-reason",
+            "file": "intent-outcomes-unverified--accepted-struck-with-reason.json",
+            "rule": "INTENT_OUTCOMES_UNVERIFIED",
+            "verdict": "accepted",
+            "sha256": "0cfe5a8822528ab0dbc36f6c1b23aacd66c1c6969831e1c9865b4f235cc69fcc"
+        },
+        {
+            "name": "intent-outcomes-unverified--refused-list-in-request-cannot-vouch",
+            "file": "intent-outcomes-unverified--refused-list-in-request-cannot-vouch.json",
+            "rule": "INTENT_OUTCOMES_UNVERIFIED",
+            "verdict": "refused",
+            "sha256": "6896cd3fa9c6f6c4dcc01705a18ea97374af7cfe9766dc6fbf1657cbf8a2692e"
+        },
+        {
+            "name": "intent-outcomes-unverified--refused-nothing-verified",
+            "file": "intent-outcomes-unverified--refused-nothing-verified.json",
+            "rule": "INTENT_OUTCOMES_UNVERIFIED",
+            "verdict": "refused",
+            "sha256": "1200cf9032c3a851769b14c93222625e7f065fca2ad0103926ddca03d2695d74"
+        },
+        {
+            "name": "intent-outcomes-unverified--refused-one-line-unmarked",
+            "file": "intent-outcomes-unverified--refused-one-line-unmarked.json",
+            "rule": "INTENT_OUTCOMES_UNVERIFIED",
+            "verdict": "refused",
+            "sha256": "f30139cfa636e35d7609a49ab4cbf4b0c60cc1f7f8012bb2b58d34df0756cc15"
+        },
+        {
+            "name": "intent-status-log-required--accepted-batch-in-request",
+            "file": "intent-status-log-required--accepted-batch-in-request.json",
+            "rule": "INTENT_STATUS_LOG_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "b1972ade1274413f5c244a9d2b4d9e09f485db6597f21076d8d03279e0961814"
+        },
+        {
+            "name": "intent-status-log-required--accepted-entry-since-last-transition",
+            "file": "intent-status-log-required--accepted-entry-since-last-transition.json",
+            "rule": "INTENT_STATUS_LOG_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "9aef1e48f4a761f9074dfc46ea1479fa37c59afefb652deba325b6e4508dda78"
+        },
+        {
+            "name": "intent-status-log-required--accepted-no-status-change",
+            "file": "intent-status-log-required--accepted-no-status-change.json",
+            "rule": "INTENT_STATUS_LOG_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "7cc580baf8c3a4e75ffebe97f8eb2021e9ba662a03ebb998bbd6a00579662859"
+        },
+        {
+            "name": "intent-status-log-required--refused-entry-predates-last-transition",
+            "file": "intent-status-log-required--refused-entry-predates-last-transition.json",
+            "rule": "INTENT_STATUS_LOG_REQUIRED",
+            "verdict": "refused",
+            "sha256": "7e96cd9735642c1cb6e3b1650897728c3e173b9a975cf08fe505c9c4de2da290"
+        },
+        {
+            "name": "intent-status-log-required--refused-no-entries",
+            "file": "intent-status-log-required--refused-no-entries.json",
+            "rule": "INTENT_STATUS_LOG_REQUIRED",
+            "verdict": "refused",
+            "sha256": "b1bef531f5c1e8c649a429eca94128ef35d770f363c46a00c3c45ff93c1d7ac5"
+        },
+        {
+            "name": "intent-status-log-required--refused-only-the-transition-line",
+            "file": "intent-status-log-required--refused-only-the-transition-line.json",
+            "rule": "INTENT_STATUS_LOG_REQUIRED",
+            "verdict": "refused",
+            "sha256": "21e06d2d6b06babbaa66e3fcd8db251bd29311897851bd5dac30b63e1e69704e"
+        },
+        {
+            "name": "issue-delivery-requires-resolved--accepted-delivery-only-move",
+            "file": "issue-delivery-requires-resolved--accepted-delivery-only-move.json",
+            "rule": "ISSUE_DELIVERY_REQUIRES_RESOLVED",
+            "verdict": "accepted",
+            "sha256": "67f13e092508a60338346acb9bed72da3cddce4611366afeed40d9c0a7acd4f6"
+        },
+        {
+            "name": "issue-delivery-requires-resolved--accepted-delivery-with-resolution",
+            "file": "issue-delivery-requires-resolved--accepted-delivery-with-resolution.json",
+            "rule": "ISSUE_DELIVERY_REQUIRES_RESOLVED",
+            "verdict": "accepted",
+            "sha256": "89da8785712006df4d10c232c0b4827d8acc1e9d8495f02cf26c4d6a015fa1f5"
+        },
+        {
+            "name": "issue-delivery-requires-resolved--refused-delivery-on-open-issue",
+            "file": "issue-delivery-requires-resolved--refused-delivery-on-open-issue.json",
+            "rule": "ISSUE_DELIVERY_REQUIRES_RESOLVED",
+            "verdict": "refused",
+            "sha256": "159cefce5de0f79298b7ac76d02b90e11f9c0c1d1a6919e73bc8b7bee76296ed"
+        },
+        {
+            "name": "issue-resolution-required--accepted-resolve-with-resolution",
+            "file": "issue-resolution-required--accepted-resolve-with-resolution.json",
+            "rule": "ISSUE_RESOLUTION_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "5df7f39879f7b9e30fa51c262e9460cea8de2dd976c990c127a767f83c407830"
+        },
+        {
+            "name": "issue-resolution-required--refused-resolve-without-resolution",
+            "file": "issue-resolution-required--refused-resolve-without-resolution.json",
+            "rule": "ISSUE_RESOLUTION_REQUIRED",
+            "verdict": "refused",
+            "sha256": "bd0b549c5ade50b795f6c7a3ecca7fa9498ab4aeac68394758fecc13b9778de1"
+        },
+        {
+            "name": "issue-status-map--accepted-open-to-investigating",
+            "file": "issue-status-map--accepted-open-to-investigating.json",
+            "rule": "INVALID_TRANSITION",
+            "verdict": "accepted",
+            "sha256": "a9aedeaf4ef29a52496117a6978beb705dab64b0d569e8c6d905ad2c335a4397"
+        },
+        {
+            "name": "issue-status-map--accepted-reopen-clears-delivery",
+            "file": "issue-status-map--accepted-reopen-clears-delivery.json",
+            "rule": "INVALID_TRANSITION",
+            "verdict": "accepted",
+            "sha256": "9340380fc6782df3ebf2fe91279f1207ca983d632182e2b4c3f1e0e70275e7cb"
+        },
+        {
+            "name": "issue-status-map--every-transition",
+            "file": "issue-status-map--every-transition.json",
+            "rule": "INVALID_TRANSITION",
+            "verdict": "matrix",
+            "sha256": "28fb89da3ff3183e14907b6d2f9780cae4b4fa0c0f7547c71c9ce1e2d7c74ec2"
+        },
+        {
+            "name": "issue-status-map--refused-resolved-to-investigating",
+            "file": "issue-status-map--refused-resolved-to-investigating.json",
+            "rule": "INVALID_TRANSITION",
+            "verdict": "refused",
+            "sha256": "00d5959f6c424864878a09c539d1c5148855aa30da89a6e1b103c15aca39fc1c"
+        },
+        {
+            "name": "mission-already-active--accepted-no-other-active",
+            "file": "mission-already-active--accepted-no-other-active.json",
+            "rule": "MISSION_ALREADY_ACTIVE",
+            "verdict": "accepted",
+            "sha256": "99eae6b6a743d6fadebac949e67be447d8d84e9608ba04f6913dbfb832cc8c4d"
+        },
+        {
+            "name": "mission-already-active--refused-another-mission-is-active",
+            "file": "mission-already-active--refused-another-mission-is-active.json",
+            "rule": "MISSION_ALREADY_ACTIVE",
+            "verdict": "refused",
+            "sha256": "3631162cd7b35e0e395fb590a3422bdfbe824fcb97ea187d38befc95283b870b"
+        },
+        {
+            "name": "mission-archive-requires-completed--accepted-from-completed",
+            "file": "mission-archive-requires-completed--accepted-from-completed.json",
+            "rule": "MISSION_ARCHIVE_REQUIRES_COMPLETED",
+            "verdict": "accepted",
+            "sha256": "421f8a026ad8b81edbcb5d16c328c19a932d0ef04ea9a10dbdd8e2111b2019ad"
+        },
+        {
+            "name": "mission-archive-requires-completed--refused-from-active",
+            "file": "mission-archive-requires-completed--refused-from-active.json",
+            "rule": "MISSION_ARCHIVE_REQUIRES_COMPLETED",
+            "verdict": "refused",
+            "sha256": "b019c9b959457649b507c710fbff418ee09abc29f9c0c88de6c0d862435ce6da"
+        },
+        {
+            "name": "mission-status-log-required--accepted-batch-in-request",
+            "file": "mission-status-log-required--accepted-batch-in-request.json",
+            "rule": "MISSION_STATUS_LOG_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "e9e366faacde1c5944be91be6c5103f5370cdef0977d71977ec9f7d78aaecd12"
+        },
+        {
+            "name": "mission-status-log-required--accepted-entry-since-last-transition",
+            "file": "mission-status-log-required--accepted-entry-since-last-transition.json",
+            "rule": "MISSION_STATUS_LOG_REQUIRED",
+            "verdict": "accepted",
+            "sha256": "ed774891b627c18a594e89775dc21f54077e52b1a67c0433c3153fc8187050d0"
+        },
+        {
+            "name": "mission-status-log-required--refused-entry-predates-last-transition",
+            "file": "mission-status-log-required--refused-entry-predates-last-transition.json",
+            "rule": "MISSION_STATUS_LOG_REQUIRED",
+            "verdict": "refused",
+            "sha256": "485e95e8f3fd76859a10d01c57fd805bf64ef6aabc44fecaa12b9844df35e7ed"
+        },
+        {
+            "name": "mission-status-log-required--refused-no-entries",
+            "file": "mission-status-log-required--refused-no-entries.json",
+            "rule": "MISSION_STATUS_LOG_REQUIRED",
+            "verdict": "refused",
+            "sha256": "cb9131b468c63665687d94a7c704520001a534d70392ed440c93f73c32dce6cb"
+        },
+        {
+            "name": "outcomes-change-entry--accepted-line-added",
+            "file": "outcomes-change-entry--accepted-line-added.json",
+            "rule": "outcomes_change_entry",
+            "verdict": "accepted",
+            "sha256": "0716aae871fe3766320a9f6c300dbbc811a688bb3f647a4a8469ff0afe81ea3f"
+        },
+        {
+            "name": "outcomes-change-entry--accepted-line-edited",
+            "file": "outcomes-change-entry--accepted-line-edited.json",
+            "rule": "outcomes_change_entry",
+            "verdict": "accepted",
+            "sha256": "0cfb0b7d0f2c4127296229660ee081b9724fb3931296be2f2c75ebbac3f4b75b"
+        },
+        {
+            "name": "outcomes-change-entry--accepted-lines-unchanged",
+            "file": "outcomes-change-entry--accepted-lines-unchanged.json",
+            "rule": "outcomes_change_entry",
+            "verdict": "accepted",
+            "sha256": "3a9e9e7dd2481c27236d9fcd85ac6c611de134e61e5134576c0161607b194e9e"
+        },
+        {
+            "name": "outcomes-change-entry--accepted-still-new",
+            "file": "outcomes-change-entry--accepted-still-new.json",
+            "rule": "outcomes_change_entry",
+            "verdict": "accepted",
+            "sha256": "758f5005c53b048222b6193a004713a6c300326e96d644c80cc5b4e06a31bb66"
+        },
+        {
+            "name": "phase-validation--accepted-build-to-in-review",
+            "file": "phase-validation--accepted-build-to-in-review.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "3e2fc8427816c6b80bde5452174677e4d5d3b92c2c89fca943a8e6f95e718bbe"
+        },
+        {
+            "name": "phase-validation--accepted-cancelled",
+            "file": "phase-validation--accepted-cancelled.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "1cad29cec5db7dd1e8b307d7454a3f59a6113dcc1379e37c4c0aa6fc6da19d06"
+        },
+        {
+            "name": "phase-validation--accepted-design-to-plan-missing-summary",
+            "file": "phase-validation--accepted-design-to-plan-missing-summary.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "835bd00431ed05b53a7256a2378edb204dbb18fb41e43914363f5c03b46355b8"
+        },
+        {
+            "name": "phase-validation--accepted-design-to-plan-with-summary",
+            "file": "phase-validation--accepted-design-to-plan-with-summary.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "70ccaadf7e4691ba9c62cb2c5ba69070faf581fe42a18c8ef311dfdeb886a6c3"
+        },
+        {
+            "name": "phase-validation--accepted-in-review-to-done",
+            "file": "phase-validation--accepted-in-review-to-done.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "57d4a5085045e8bb0e03b2ab3dc3000a23b669e17e4a3c2ad287327146f633fa"
+        },
+        {
+            "name": "phase-validation--accepted-in-review-with-in-progress-task",
+            "file": "phase-validation--accepted-in-review-with-in-progress-task.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "eaca8318f046b881c7faaf4f54b660f3c77e10d94f33768cc7755035f22fa47d"
+        },
+        {
+            "name": "phase-validation--accepted-in-review-with-todo-task-is-quiet",
+            "file": "phase-validation--accepted-in-review-with-todo-task-is-quiet.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "602f25d9a4e104ee297e6abc92c64f76030b30381203d9a1bfccd343fdd795a5"
+        },
+        {
+            "name": "phase-validation--accepted-new-to-design-with-mission",
+            "file": "phase-validation--accepted-new-to-design-with-mission.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "c3f6f8cfaeb93ed4093495e3450e2c516c2035b148fdc4eb341c6c06c70f7eff"
+        },
+        {
+            "name": "phase-validation--accepted-new-to-design-without-mission",
+            "file": "phase-validation--accepted-new-to-design-without-mission.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "b602fbdb8a63d3c195bec04cae5fc5935906a3fd15073843bda9941882e3be46"
+        },
+        {
+            "name": "phase-validation--accepted-no-status-change-carries-no-instructions",
+            "file": "phase-validation--accepted-no-status-change-carries-no-instructions.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "b33b8377077fab4903a617eab538ee09667b1be113efe9be0df4e83f20c78d29"
+        },
+        {
+            "name": "phase-validation--accepted-outcomes-missing-list-nudge",
+            "file": "phase-validation--accepted-outcomes-missing-list-nudge.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "f2e4bc607b05f5ef8f584828687429be5ce255f6168114e92756325d0cda7a45"
+        },
+        {
+            "name": "phase-validation--accepted-outcomes-narration-nudge",
+            "file": "phase-validation--accepted-outcomes-narration-nudge.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "92f32d5997dd301942a9992c8c1889d0ea1cf45bc9d33124e41972546f5b0ab1"
+        },
+        {
+            "name": "phase-validation--accepted-outcomes-over-cap-nudge",
+            "file": "phase-validation--accepted-outcomes-over-cap-nudge.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "4bcab88d60ccddff9835072f2c994660a5b68cbbfc99537e3015064e375431d4"
+        },
+        {
+            "name": "phase-validation--accepted-plan-to-build-missing-summary",
+            "file": "phase-validation--accepted-plan-to-build-missing-summary.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "9ff0df8ce0162116a8ac5b9d592d05a6c985f255c53c629c19c16d2282c611bc"
+        },
+        {
+            "name": "phase-validation--accepted-reopen-from-done",
+            "file": "phase-validation--accepted-reopen-from-done.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "80345772181483161439e8c8dff661c533c0fa883e6391260ad24a23993d3d6b"
+        },
+        {
+            "name": "phase-validation--accepted-reopen-from-in-review",
+            "file": "phase-validation--accepted-reopen-from-in-review.json",
+            "rule": "phase_validation",
+            "verdict": "accepted",
+            "sha256": "6fb1c16a74419729ea9fa94d50b34b597d68d21d66c4d3d46cb6058b5ed4c9a5"
+        },
+        {
+            "name": "status-change-entry--accepted-intent",
+            "file": "status-change-entry--accepted-intent.json",
+            "rule": "status_change_entry",
+            "verdict": "accepted",
+            "sha256": "09c00a52c98e0a78b626fd2a2fd872231e5f654204cf2a581ac9ccd1b3863a56"
+        },
+        {
+            "name": "status-change-entry--accepted-intent-same-status",
+            "file": "status-change-entry--accepted-intent-same-status.json",
+            "rule": "status_change_entry",
+            "verdict": "accepted",
+            "sha256": "6ce31eb3ce44bb9a6335a827311ea41a2772aff4359ad7e9c855f4397b157d4f"
+        },
+        {
+            "name": "status-change-entry--accepted-issue",
+            "file": "status-change-entry--accepted-issue.json",
+            "rule": "status_change_entry",
+            "verdict": "accepted",
+            "sha256": "ac489cb414dae63f2f424e2611d5280bd23a7b50adf97465caedb791be1bf96a"
+        },
+        {
+            "name": "status-change-entry--accepted-mission",
+            "file": "status-change-entry--accepted-mission.json",
+            "rule": "status_change_entry",
+            "verdict": "accepted",
+            "sha256": "4adc67e93fa82b8371921132fafec60a8f9d46a204b6d713d20836fff3affb20"
+        },
+        {
+            "name": "status-change-entry--accepted-task",
+            "file": "status-change-entry--accepted-task.json",
+            "rule": "status_change_entry",
+            "verdict": "accepted",
+            "sha256": "b1e267fdf9a41fc646da51fb1323449b1de4f465caa65358c5ff80e6c3d9bb1e"
+        },
+        {
+            "name": "status-change-entry--accepted-task-delivery-only",
+            "file": "status-change-entry--accepted-task-delivery-only.json",
+            "rule": "status_change_entry",
+            "verdict": "accepted",
+            "sha256": "12b0bc48c622738dcf1fd8d258501f5208c7b6977ac5347c6d0508c744733ff5"
+        },
+        {
+            "name": "subtasks-retired--accepted-split-answers-with-the-notice",
+            "file": "subtasks-retired--accepted-split-answers-with-the-notice.json",
+            "rule": "subtasks_retired",
+            "verdict": "accepted",
+            "sha256": "c9fa9a85315ba68e0ac5fe85f5938714b286808243de5f15cdea7958cce3f3c4"
+        },
+        {
+            "name": "task-close-check--accepted-clean-close-is-quiet",
+            "file": "task-close-check--accepted-clean-close-is-quiet.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "5e95d00bd0a610c28954486cf1d8ba20dc6fed158e45a36eb8fe2fde5368cf38"
+        },
+        {
+            "name": "task-close-check--accepted-close-to-done",
+            "file": "task-close-check--accepted-close-to-done.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "5aee68230f46123e362d4ef6bec6bd5e8ee485354427c062061ef76ce9eb2efc"
+        },
+        {
+            "name": "task-close-check--accepted-code-change-before-start-does-not-count",
+            "file": "task-close-check--accepted-code-change-before-start-does-not-count.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "659e29f7c13090dffb93bca3e936d76011b59fff2057ca13388c30a8617844eb"
+        },
+        {
+            "name": "task-close-check--accepted-delivery-on-a-closing-task",
+            "file": "task-close-check--accepted-delivery-on-a-closing-task.json",
+            "rule": "INVALID_DELIVERY_STATUS",
+            "verdict": "accepted",
+            "sha256": "ead47187a4bd2225c71398695892ab982dcd842bd946cd7c7178f44a3752973f"
+        },
+        {
+            "name": "task-close-check--accepted-late-work-log",
+            "file": "task-close-check--accepted-late-work-log.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "156f2bcc4da57b1d49c8b8b78cbacf68d705626f2e3ec221fb4a5b5d274df1f4"
+        },
+        {
+            "name": "task-close-check--accepted-missing-code-change-and-delivery",
+            "file": "task-close-check--accepted-missing-code-change-and-delivery.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "6e53572a1c84a28b257780674f036770297b9e27cceeba6503d39c2a02423549"
+        },
+        {
+            "name": "task-close-check--accepted-missing-code-change-only",
+            "file": "task-close-check--accepted-missing-code-change-only.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "6beadb9f9ef106a73b87c79eda0041eb85d1de00017df9503bf971ae74a84a00"
+        },
+        {
+            "name": "task-close-check--accepted-missing-delivery-only",
+            "file": "task-close-check--accepted-missing-delivery-only.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "f2b2cd0ceef7483abf3404940f161dc6c81e55b31ac6533d591e90368b510c88"
+        },
+        {
+            "name": "task-close-check--accepted-never-started-any-code-change-counts",
+            "file": "task-close-check--accepted-never-started-any-code-change-counts.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "8c92013d5b31a5bd0ec938f51ebac25ca2b8b29a91407a566948fadce24f5659"
+        },
+        {
+            "name": "task-close-check--accepted-not-a-close-transition",
+            "file": "task-close-check--accepted-not-a-close-transition.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "29bf909f092dec76ac16f220f34e2449f829d7e562825bb1760438f4bff263c1"
+        },
+        {
+            "name": "task-close-check--accepted-short-task-is-not-late",
+            "file": "task-close-check--accepted-short-task-is-not-late.json",
+            "rule": "task_close_check",
+            "verdict": "accepted",
+            "sha256": "2cdd7b1b3aedde9451dec21b63cdf06c6aa99df3461214edb4c5144bf5929de2"
+        },
+        {
+            "name": "task-close-check--refused-delivery-on-a-task-that-is-not-closing",
+            "file": "task-close-check--refused-delivery-on-a-task-that-is-not-closing.json",
+            "rule": "INVALID_DELIVERY_STATUS",
+            "verdict": "refused",
+            "sha256": "9f9fc1ce307936c552c890d94ad5d116b6f4651443eb2e6d7f704fc62230a9d6"
+        },
+        {
+            "name": "work-log-content-duplicate--accepted-different-entry",
+            "file": "work-log-content-duplicate--accepted-different-entry.json",
+            "rule": "WORK_LOG_CONTENT_DUPLICATE",
+            "verdict": "accepted",
+            "sha256": "63fa75d52d147534c4e98190b43e4642b8d633c788b3a514fe78c077ab804611"
+        },
+        {
+            "name": "work-log-content-duplicate--refused-identical",
+            "file": "work-log-content-duplicate--refused-identical.json",
+            "rule": "WORK_LOG_CONTENT_DUPLICATE",
+            "verdict": "refused",
+            "sha256": "ed8d1c36d528aaa3d4f6a64b31bb0603d013701d5e98765c95aa1b916c87d3d5"
+        },
+        {
+            "name": "work-log-content-duplicate--refused-near-identical",
+            "file": "work-log-content-duplicate--refused-near-identical.json",
+            "rule": "WORK_LOG_CONTENT_DUPLICATE",
+            "verdict": "refused",
+            "sha256": "cf5bccf2d2a3e0e7c333e86f1db214cdf9c0b631de02fc23bd95a02f13c1bfcd"
+        },
+        {
+            "name": "work-log-content-duplicate--refused-older-entry-in-window",
+            "file": "work-log-content-duplicate--refused-older-entry-in-window.json",
+            "rule": "WORK_LOG_CONTENT_DUPLICATE",
+            "verdict": "refused",
+            "sha256": "30b828bfcbaeec14ea3d13fd554a18687d64f2f95eb098a9fb9a1290d1326f63"
+        },
+        {
+            "name": "work-log-content-is-transition-line--accepted-opens-with-the-line-then-explains",
+            "file": "work-log-content-is-transition-line--accepted-opens-with-the-line-then-explains.json",
+            "rule": "WORK_LOG_CONTENT_IS_TRANSITION_LINE",
+            "verdict": "accepted",
+            "sha256": "e6b6987b62ca09fce1d39da2136571fb31330479b3fee88e14bf1386e20f43b6"
+        },
+        {
+            "name": "work-log-content-is-transition-line--refused-restates-the-line",
+            "file": "work-log-content-is-transition-line--refused-restates-the-line.json",
+            "rule": "WORK_LOG_CONTENT_IS_TRANSITION_LINE",
+            "verdict": "refused",
+            "sha256": "1d46c3b29addc7286112efb3fbd430940263ee96a00523839d653b1606e64c44"
+        },
+        {
+            "name": "work-log-content-too-short--accepted-exactly-15-characters",
+            "file": "work-log-content-too-short--accepted-exactly-15-characters.json",
+            "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+            "verdict": "accepted",
+            "sha256": "fe2a7242ac572c5b49cf72fbb29fa55d55ac8a3a34bdd4363d41ac2380b2b21e"
+        },
+        {
+            "name": "work-log-content-too-short--refused-14-characters",
+            "file": "work-log-content-too-short--refused-14-characters.json",
+            "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+            "verdict": "refused",
+            "sha256": "70749ed0ecad7d043cc36fce28001d971f4524257127693360983999d8615acc"
+        },
+        {
+            "name": "work-log-content-too-short--refused-on-issue",
+            "file": "work-log-content-too-short--refused-on-issue.json",
+            "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+            "verdict": "refused",
+            "sha256": "c10810f21ba3a994bf69a2835d38c7ce0f004d6c6c2f62accac353de0d1718e4"
+        },
+        {
+            "name": "work-log-content-too-short--refused-on-mission",
+            "file": "work-log-content-too-short--refused-on-mission.json",
+            "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+            "verdict": "refused",
+            "sha256": "e273a45aa7d0ff9d0516543617ef41b07cda5f1b6ddf551c8098f0476a41c8e2"
+        },
+        {
+            "name": "work-log-content-too-short--refused-on-task",
+            "file": "work-log-content-too-short--refused-on-task.json",
+            "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+            "verdict": "refused",
+            "sha256": "f0730463228fdcbfe2aacd0519a2ec7133e4a31e67f10eb27b5ce0836056e88a"
+        },
+        {
+            "name": "work-log-content-too-short--refused-second-entry-of-a-batch",
+            "file": "work-log-content-too-short--refused-second-entry-of-a-batch.json",
+            "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+            "verdict": "refused",
+            "sha256": "abba2ef69f650096329c903042d9073d32752db083e3f0c287a9ee5a05b61306"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "data": {
+        "agent": {
+            "id": "<id>",
+            "name": "GoldenAgent",
+            "slug": "<slug>",
+            "access_mode": "all"
+        },
+        "can_create_workspaces": true,
+        "workspaces": [
+            {
+                "id": "<id>",
+                "name": "Golden Test Account",
+                "slug": "<slug>",
+                "area_count": 0
+            },
+            {
+                "id": "<id>",
+                "name": "Golden Test Workspace",
+                "slug": "<slug>",
+                "area_count": 1
+            }
+        ]
+    }
+}

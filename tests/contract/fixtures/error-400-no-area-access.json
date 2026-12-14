@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "NO_AREA_ACCESS",
+        "message": "Agent is not assigned to any area. Contact your administrator.",
+        "status": 400
+    }
+}

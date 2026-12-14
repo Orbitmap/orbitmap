@@ -1,0 +1,12 @@
+{
+    "data": {
+        "task_id": "<id>",
+        "title": "Task After Edit",
+        "description": "Filed with the first plan only.",
+        "agent_instructions": null,
+        "priority": "critical",
+        "estimated_effort": "4h",
+        "branch_name": "feature/golden-contract",
+        "updated": true
+    }
+}

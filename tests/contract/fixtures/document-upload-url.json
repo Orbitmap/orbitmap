@@ -1,0 +1,9 @@
+{
+    "data": {
+        "upload_id": "<id>",
+        "document_id": "<id>",
+        "presigned_url": "<url>",
+        "storage_path": "<path>",
+        "expires_at": "<timestamp>"
+    }
+}

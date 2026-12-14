@@ -1,0 +1,12 @@
+{
+    "error": {
+        "code": "CLI_UPGRADE_REQUIRED",
+        "message": "This OrbitMap CLI (0.18.0) is too old for this server; version 0.19.0 or newer is required.",
+        "status": 426,
+        "details": {
+            "minimum_version": "0.19.0",
+            "current_version": "0.18.0",
+            "update_command": "npx orbitmap@latest"
+        }
+    }
+}

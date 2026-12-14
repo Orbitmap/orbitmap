@@ -1,0 +1,52 @@
+{
+    "name": "mission-status-log-required--refused-entry-predates-last-transition",
+    "rule": "MISSION_STATUS_LOG_REQUIRED",
+    "verdict": "refused",
+    "summary": "An entry written before the last status change belongs to the previous phase.",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "active",
+                "logs": [
+                    {
+                        "type": "note",
+                        "content": "Wrote this before the mission started.",
+                        "seconds_ago": 900
+                    },
+                    {
+                        "type": "status_change",
+                        "content": "Status changed from new to active by GoldenAgent.",
+                        "seconds_ago": 600,
+                        "metadata": {
+                            "from": "new",
+                            "to": "active"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/missions/{mission}/status",
+        "body": {
+            "status": "completed"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "MISSION_STATUS_LOG_REQUIRED",
+            "message": "At least one work log entry is required when changing mission status: none were provided and none were written since the last status change. Log the phase's decisions and discoveries (or pass logs[]), then retry.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "mission": {
+                "status": "active"
+            }
+        }
+    }
+}

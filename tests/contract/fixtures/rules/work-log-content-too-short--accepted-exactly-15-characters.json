@@ -1,0 +1,43 @@
+{
+    "name": "work-log-content-too-short--accepted-exactly-15-characters",
+    "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+    "verdict": "accepted",
+    "summary": "Fifteen characters (trimmed) is accepted.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "build",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "POST",
+        "path": "/api/agent/intents/{intent}/logs",
+        "body": {
+            "type": "note",
+            "content": "Fixed the cache"
+        }
+    },
+    "expect": {
+        "status": 201,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "intent": [
+                {
+                    "type": "note",
+                    "content": "Fixed the cache",
+                    "metadata": []
+                }
+            ]
+        },
+        "after": {
+            "intent": {
+                "status": "build"
+            }
+        }
+    }
+}

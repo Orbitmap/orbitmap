@@ -1,0 +1,67 @@
+{
+    "name": "task-close-check--accepted-clean-close-is-quiet",
+    "rule": "task_close_check",
+    "verdict": "accepted",
+    "summary": "A closing code_change, a delivery status set in the same request and entries during the work: no instructions at all.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "in_progress",
+                "logs": [
+                    {
+                        "type": "status_change",
+                        "content": "Status changed from todo to in_progress by GoldenAgent.",
+                        "seconds_ago": 2400,
+                        "metadata": {
+                            "from": "todo",
+                            "to": "in_progress"
+                        }
+                    },
+                    {
+                        "type": "note",
+                        "content": "Mapped the failing call sites during the work.",
+                        "seconds_ago": 1200
+                    },
+                    {
+                        "type": "code_change",
+                        "content": "Changed the cache key to include the area.",
+                        "seconds_ago": 600
+                    }
+                ]
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/tasks/{task}/status",
+        "body": {
+            "status": "in_review",
+            "delivery_status": "on_branch"
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "task": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from in_progress to in_review by GoldenAgent. Delivery status set to 'on_branch'.",
+                    "metadata": {
+                        "to": "in_review",
+                        "from": "in_progress"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "task": {
+                "status": "in_review",
+                "delivery_status": "on_branch",
+                "intent": null
+            }
+        }
+    }
+}

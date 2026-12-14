@@ -1,0 +1,52 @@
+{
+    "name": "subtasks-retired--accepted-split-answers-with-the-notice",
+    "rule": "subtasks_retired",
+    "verdict": "accepted",
+    "summary": "Every split answers with the retirement notice naming the created tasks; the parent gets a \"Split into N task(s)\" note.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "todo"
+            }
+        ]
+    },
+    "request": {
+        "method": "POST",
+        "path": "/api/agent/tasks/{task}/split",
+        "body": {
+            "subtasks": [
+                {
+                    "title": "First piece"
+                },
+                {
+                    "title": "Second piece"
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 201,
+        "error": null,
+        "instructions": {
+            "rule": "subtasks_retired",
+            "text": "Instructions (subtasks retired):\n  TS-<code> was split into ordinary tasks, not subtasks: TS-<code>, TS-<code>.\n  They carry this task's intent, mission, orbit and area, they show up in the\n  task lists, and any agent can be handed one. TS-<code> now depends on them:\n  it will not be auto-picked until every one of them is done, and they are\n  listed in its `dependencies` block rather than in `subtasks`.\n  Subtasks are being retired — an intent is where related work is grouped."
+        },
+        "authored_logs": {
+            "task": [
+                {
+                    "type": "note",
+                    "content": "Split into 2 task(s): TS-<code>, TS-<code>.",
+                    "metadata": []
+                }
+            ]
+        },
+        "after": {
+            "task": {
+                "status": "todo",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

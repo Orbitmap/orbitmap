@@ -1,0 +1,42 @@
+{
+    "data": {
+        "id": "<id>",
+        "intent_number": "<number>",
+        "display_number": "IN-<code>",
+        "name": "Detailed Intent",
+        "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user] ✅\n2. The product no longer does the old thing. [user] ✅\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n",
+        "outcomes_summary": {
+            "count": 2,
+            "verified": 2,
+            "struck": 0,
+            "accepted_on": "2026-09-09"
+        },
+        "design": "Full design detail for contract testing.",
+        "plan": "Full plan detail for contract testing.",
+        "status": "build",
+        "roadmap_priority": "parking lot",
+        "workspace_id": "<id>",
+        "orbit_id": null,
+        "mission_id": null,
+        "assigned_user_id": null,
+        "assigned_agent_id": null,
+        "created_by": {
+            "type": "agent",
+            "id": "<id>",
+            "name": "GoldenAgent"
+        },
+        "metadata": [],
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "last_log_id": null,
+        "work_logs": [],
+        "bundle": {
+            "available_docs": [],
+            "workspace_knowledge": [],
+            "orbit_docs": [],
+            "mission": null,
+            "siblings": [],
+            "items": []
+        }
+    }
+}

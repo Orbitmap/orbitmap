@@ -1,0 +1,27 @@
+name: DCO
+
+# Every commit of a pull request is signed off by its author (see CONTRIBUTING.md).
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dco:
+    runs-on: ubuntu-latest
+    steps:
+      # The base branch, so the script that judges the pull request is not the pull request's own;
+      # its commits are fetched as data.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+      - run: |
+          git fetch --no-tags origin "refs/pull/$PR/head"
+          scripts/check-dco.sh "$BASE" "$HEAD"
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}

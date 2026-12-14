@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "AREA_WORKSPACE_MISMATCH",
+        "message": "Area 'golden-test-area' does not belong to workspace 'second-golden-workspace'.",
+        "status": 422
+    }
+}

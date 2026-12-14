@@ -1,0 +1,46 @@
+{
+    "name": "issue-resolution-required--accepted-resolve-with-resolution",
+    "rule": "ISSUE_RESOLUTION_REQUIRED",
+    "verdict": "accepted",
+    "summary": "With a resolution the transition goes through.",
+    "state": {
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "open"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/issues/{issue}/status",
+        "body": {
+            "status": "resolved",
+            "resolution": "Fixed the stale cache key."
+        }
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": null,
+        "authored_logs": {
+            "issue": [
+                {
+                    "type": "status_change",
+                    "content": "Status changed from open to resolved by GoldenAgent.",
+                    "metadata": {
+                        "to": "resolved",
+                        "from": "open"
+                    }
+                }
+            ]
+        },
+        "after": {
+            "issue": {
+                "status": "resolved",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

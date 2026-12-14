@@ -1,0 +1,14 @@
+{
+    "data": {
+        "id": "<id>",
+        "idea_number": "<number>",
+        "display_number": "ID-<code>",
+        "area_id": null,
+        "area": null,
+        "workspace_id": "<id>",
+        "title": "Golden Workspace Idea",
+        "status": "pending",
+        "priority": "low",
+        "created": true
+    }
+}

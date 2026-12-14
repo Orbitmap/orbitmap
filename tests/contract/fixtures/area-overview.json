@@ -1,0 +1,23 @@
+{
+    "data": {
+        "area": {
+            "id": "<id>",
+            "name": "Golden Test Area",
+            "description": "An area for golden snapshot contract tests.",
+            "git_url": null,
+            "default_branch": "main",
+            "updated_at": "<timestamp>"
+        },
+        "task_stats": {
+            "backlog": 0,
+            "todo": 1,
+            "in_progress": 0,
+            "in_review": 0,
+            "review_changes": 0,
+            "done": 0,
+            "cancelled": 0,
+            "blocked": 0,
+            "total": 1
+        }
+    }
+}

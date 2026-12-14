@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "DOCUMENT_NOT_REACHABLE",
+        "message": "Document 'hidden-golden-document' exists in workspace 'golden-test-workspace' but is scoped to area(s) 'hidden-golden-area', which this agent cannot reach — the area is outside its reach, or the document is restricted to other agents there. Ask for access to one of those areas; the reference itself is correct.",
+        "status": 403
+    }
+}

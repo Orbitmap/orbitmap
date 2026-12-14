@@ -1,0 +1,11 @@
+{
+    "data": {
+        "shared": true,
+        "document_id": "<id>",
+        "area_id": "<id>",
+        "restricted_to_agents": [
+            "<id>"
+        ],
+        "scope": "area"
+    }
+}

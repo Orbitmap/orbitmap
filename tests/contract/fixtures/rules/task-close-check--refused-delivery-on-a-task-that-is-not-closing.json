@@ -1,0 +1,40 @@
+{
+    "name": "task-close-check--refused-delivery-on-a-task-that-is-not-closing",
+    "rule": "INVALID_DELIVERY_STATUS",
+    "verdict": "refused",
+    "summary": "delivery_status is only accepted when the task is (moving to) done or in_review.",
+    "state": {
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "todo",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/tasks/{task}/status",
+        "body": {
+            "status": "in_progress",
+            "delivery_status": "on_branch"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "INVALID_DELIVERY_STATUS",
+            "message": "Delivery status can only be set when task status is done or in_review.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "task": {
+                "status": "todo",
+                "delivery_status": null,
+                "intent": null
+            }
+        }
+    }
+}

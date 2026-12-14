@@ -1,0 +1,37 @@
+{
+    "name": "mission-status-log-required--refused-no-entries",
+    "rule": "MISSION_STATUS_LOG_REQUIRED",
+    "verdict": "refused",
+    "summary": "A mission status change with no logs[] and no entry in the phase is refused; nothing is written.",
+    "state": {
+        "missions": [
+            {
+                "ref": "mission",
+                "status": "new",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/missions/{mission}/status",
+        "body": {
+            "status": "active"
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "MISSION_STATUS_LOG_REQUIRED",
+            "message": "At least one work log entry is required when changing mission status: none were provided and none were written since the last status change. Log the phase's decisions and discoveries (or pass logs[]), then retry.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "mission": {
+                "status": "new"
+            }
+        }
+    }
+}

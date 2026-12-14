@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "LAST_AREA_DETACH",
+        "message": "Area 'golden-test-area' is the ONLY area document 'contract-last-area-document' is attached to. Detaching it makes the document workspace-level: every agent in workspace 'golden-test-workspace' will be able to read it, and the 1 per-agent visibility restriction(s) recorded for area 'golden-test-area' will be deleted — workspace scope carries no per-agent allowlist. Re-send with \"confirm_workspace_scope\": true to accept that, or attach another area first if the document should stay area-scoped.",
+        "status": 409
+    }
+}

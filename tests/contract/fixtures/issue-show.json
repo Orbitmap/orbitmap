@@ -1,0 +1,39 @@
+{
+    "data": {
+        "id": "<id>",
+        "issue_number": "<number>",
+        "display_number": "IS-<code>",
+        "area_id": "<id>",
+        "title": "Detailed Issue",
+        "description": "An issue with full detail for contract testing.",
+        "status": "open",
+        "severity": "critical",
+        "resolution": null,
+        "delivery_status": null,
+        "orbit_id": null,
+        "intent_id": null,
+        "mission_id": null,
+        "assigned_user_id": null,
+        "assigned_agent_id": null,
+        "metadata": [],
+        "reported_by": {
+            "type": "agent",
+            "id": "<id>",
+            "name": "GoldenAgent"
+        },
+        "resolved_by": null,
+        "related_task": null,
+        "resolved_task": null,
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>",
+        "work_logs": [
+            {
+                "id": "<id>",
+                "type": "decision",
+                "content": "Root cause is the stale cache, not the query.",
+                "metadata": [],
+                "created_at": "<timestamp>"
+            }
+        ]
+    }
+}

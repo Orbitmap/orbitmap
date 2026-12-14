@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "WORKSPACE_NOT_FOUND",
+        "message": "Workspace not found.",
+        "status": 404
+    }
+}

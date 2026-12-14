@@ -1,0 +1,21 @@
+{
+    "name": "first-intent--accepted-empty-workspace",
+    "rule": "first_intent",
+    "verdict": "accepted",
+    "summary": "A workspace with no work of its own gets the first-intent proposals, with the count of areas the agent reaches.",
+    "state": [],
+    "request": {
+        "method": "GET",
+        "path": "/api/agent/context"
+    },
+    "expect": {
+        "status": 200,
+        "error": null,
+        "instructions": {
+            "rule": "first_intent",
+            "text": "Instructions (first intent):\n  This workspace has no missions and no intents yet. Your agent reaches 1 areas.\n\n  Run `orbitmap scan` and read its output before saying anything. It carries CLAUDE.md,\n  README, git status, recent commits, branches, stashes, the stack, and the three most\n  relevant notes in the repository. Read nothing else unless the readback needs one\n  specific file to be true.\n\n  1. Say what you found, in one paragraph — the product, the stack, what is in flight.\n     A wrong fact is cheaper to fix here than inside a proposal.\n  2. Offer two or three intents worth building, one line each, in this product's own\n     words — never \"add tests\" or \"improve error handling\". At least one must be\n     product-shaped. Bias toward work whose plan lands in three to six tasks.\n  3. Create nothing until the user chooses. On a choice: orbitmap intent create with the\n     proposal as a PROPOSED outcome; orbitmap mission create, named for the product, if\n     none exists; orbitmap mission link; then run the brainstorm gate on that intent.\n\n  If the scan says there is nothing to read, say so and ask which repository to connect."
+        },
+        "authored_logs": [],
+        "after": []
+    }
+}

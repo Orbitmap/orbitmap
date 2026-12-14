@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "AREA_CONTEXT_REQUIRED",
+        "message": "Area context is ambiguous. Agent belongs to multiple areas. Pass area_id parameter or set the X-Orbitmap-Area header. Call GET /api/agent/areas to list available areas.",
+        "status": 400
+    }
+}

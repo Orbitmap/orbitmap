@@ -1,0 +1,15 @@
+{
+    "data": {
+        "number": "IN-<code>",
+        "name": "Slim Intent",
+        "status": "build",
+        "outcome_tldr": "Slim outcome TL;DR.",
+        "design_tldr": "Slim design detail for contract testing.",
+        "plan_tldr": "Slim plan detail for contract testing.",
+        "areas": [],
+        "mission": null,
+        "task_counts": [],
+        "updated_at": "<timestamp>",
+        "last_log_id": null
+    }
+}

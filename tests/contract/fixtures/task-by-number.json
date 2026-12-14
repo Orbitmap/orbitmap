@@ -1,0 +1,52 @@
+{
+    "data": {
+        "task": {
+            "id": "<id>",
+            "area_id": "<id>",
+            "orbit_id": null,
+            "orbit_name": null,
+            "orbit_slug": null,
+            "intent_id": null,
+            "mission_id": null,
+            "parent_task_id": null,
+            "agent_id": "<id>",
+            "assigned_user_id": null,
+            "title": "Numbered Task",
+            "description": null,
+            "status": "todo",
+            "priority": "low",
+            "delivery_status": null,
+            "agent_instructions": null,
+            "branch_name": null,
+            "sort_order": 1,
+            "estimated_effort": null,
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>",
+            "last_log_id": null,
+            "task_number": "<number>",
+            "display_number": "TS-<code>"
+        },
+        "logs": [],
+        "subtasks": [],
+        "area": {
+            "name": "Golden Test Area",
+            "git_url": null,
+            "default_branch": "main",
+            "agent_instructions_template": null,
+            "workspace": {
+                "id": "<id>",
+                "name": "Golden Test Workspace",
+                "slug": "<slug>",
+                "docs_tenant_id": null
+            }
+        },
+        "dependencies": {
+            "depends_on": [],
+            "blocks": [],
+            "related": []
+        },
+        "available_docs": [],
+        "workspace_knowledge": [],
+        "orbit_docs": []
+    }
+}

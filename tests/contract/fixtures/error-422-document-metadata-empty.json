@@ -1,0 +1,7 @@
+{
+    "error": {
+        "code": "DOCUMENT_METADATA_EMPTY",
+        "message": "At least one of title, type, context must be provided.",
+        "status": 422
+    }
+}

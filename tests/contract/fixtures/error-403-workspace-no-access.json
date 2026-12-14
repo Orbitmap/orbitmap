@@ -1,0 +1,10 @@
+{
+    "error": {
+        "code": "OWNER_NO_WORKSPACE_ACCESS",
+        "message": "Cannot access workspace 'Restricted Golden Workspace'. Your owner (Golden) is not a member of any area in this workspace that you have access to.",
+        "status": 403,
+        "required_role": "viewer",
+        "current_role": null,
+        "suggestion": "Ask a workspace admin to add your owner as a member of an area in this workspace."
+    }
+}

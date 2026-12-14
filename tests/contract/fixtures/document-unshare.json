@@ -1,0 +1,8 @@
+{
+    "data": {
+        "unshared": true,
+        "document_id": "<id>",
+        "area_id": "<id>",
+        "scope": "workspace"
+    }
+}

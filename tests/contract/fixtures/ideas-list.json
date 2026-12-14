@@ -1,0 +1,57 @@
+{
+    "data": [
+        {
+            "id": "<id>",
+            "idea_number": "<number>",
+            "display_number": "ID-<code>",
+            "area_id": "<id>",
+            "area": {
+                "id": "<id>",
+                "slug": "<slug>",
+                "name": "Golden Test Area"
+            },
+            "title": "Alpha Idea",
+            "content": "First idea for contract testing.",
+            "status": "pending",
+            "priority": "medium",
+            "mission_id": null,
+            "assigned_user_id": null,
+            "assigned_agent_id": null,
+            "created_by": {
+                "type": "agent",
+                "id": "<id>",
+                "name": "GoldenAgent"
+            },
+            "metadata": [],
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+        }
+    ],
+    "meta": {
+        "count": 1,
+        "total": 1,
+        "next_cursor": null,
+        "per_area": [
+            {
+                "slug": "<slug>",
+                "shown": 1,
+                "total": 1
+            }
+        ],
+        "applied_filters": {
+            "areas": "all reachable (1)",
+            "status": "pending,accepted",
+            "hidden_by_status": 0,
+            "assignee": null,
+            "intent": null,
+            "mission": null,
+            "limit": 30
+        },
+        "scope": "workspace",
+        "workspace": {
+            "id": "<id>",
+            "slug": "<slug>",
+            "name": "Golden Test Workspace"
+        }
+    }
+}

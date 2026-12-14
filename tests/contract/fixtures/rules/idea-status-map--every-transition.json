@@ -1,0 +1,49 @@
+{
+    "name": "idea-status-map--every-transition",
+    "rule": "INVALID_STATUS_TRANSITION",
+    "verdict": "matrix",
+    "summary": "The verdict of PATCH /ideas/{idea}/status for every from-status to every to-status.",
+    "state": {
+        "ideas": [
+            {
+                "ref": "idea",
+                "status": "<from>"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/ideas/{idea}/status",
+        "body": {
+            "status": "<to>"
+        }
+    },
+    "expect": {
+        "matrix": {
+            "pending": {
+                "pending": "INVALID_STATUS_TRANSITION",
+                "accepted": "accepted",
+                "used": "accepted",
+                "rejected": "accepted"
+            },
+            "accepted": {
+                "pending": "INVALID_STATUS_TRANSITION",
+                "accepted": "INVALID_STATUS_TRANSITION",
+                "used": "accepted",
+                "rejected": "accepted"
+            },
+            "used": {
+                "pending": "accepted",
+                "accepted": "INVALID_STATUS_TRANSITION",
+                "used": "INVALID_STATUS_TRANSITION",
+                "rejected": "INVALID_STATUS_TRANSITION"
+            },
+            "rejected": {
+                "pending": "accepted",
+                "accepted": "INVALID_STATUS_TRANSITION",
+                "used": "INVALID_STATUS_TRANSITION",
+                "rejected": "INVALID_STATUS_TRANSITION"
+            }
+        }
+    }
+}

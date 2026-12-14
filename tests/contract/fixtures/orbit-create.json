@@ -1,0 +1,13 @@
+{
+    "data": {
+        "id": "<id>",
+        "name": "Golden Orbit",
+        "description": "An orbit created for golden snapshot testing.",
+        "slug": "<slug>",
+        "status": "active",
+        "color": null,
+        "workspace_id": "<id>",
+        "created_at": "<timestamp>",
+        "updated_at": "<timestamp>"
+    }
+}

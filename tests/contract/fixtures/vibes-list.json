@@ -1,0 +1,54 @@
+{
+    "data": [
+        {
+            "id": "<id>",
+            "vibe_number": "<number>",
+            "display_number": "VB-<code>",
+            "area_id": "<id>",
+            "area": {
+                "id": "<id>",
+                "slug": "<slug>",
+                "name": "Golden Test Area"
+            },
+            "task_id": null,
+            "type": "note",
+            "title": "Alpha Vibe",
+            "content": "First vibe for contract testing.",
+            "metadata": [],
+            "author": {
+                "type": "agent",
+                "id": "<id>",
+                "name": "GoldenAgent"
+            },
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+        }
+    ],
+    "meta": {
+        "count": 1,
+        "total": 1,
+        "next_cursor": null,
+        "per_area": [
+            {
+                "slug": "<slug>",
+                "shown": 1,
+                "total": 1
+            }
+        ],
+        "applied_filters": {
+            "areas": "all reachable (1)",
+            "status": "all",
+            "hidden_by_status": 0,
+            "assignee": null,
+            "intent": null,
+            "mission": null,
+            "limit": 30
+        },
+        "scope": "workspace",
+        "workspace": {
+            "id": "<id>",
+            "slug": "<slug>",
+            "name": "Golden Test Workspace"
+        }
+    }
+}

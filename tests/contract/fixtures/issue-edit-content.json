@@ -1,0 +1,10 @@
+{
+    "data": {
+        "issue_id": "<id>",
+        "display_number": "IS-<code>",
+        "title": "Issue After Edit",
+        "description": "Root cause understood: the cache is stale after a rename.",
+        "severity": "high",
+        "updated": true
+    }
+}

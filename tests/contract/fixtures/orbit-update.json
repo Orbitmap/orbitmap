@@ -1,0 +1,12 @@
+{
+    "data": {
+        "id": "<id>",
+        "name": "Updated Orbit",
+        "description": "Orbit description after the contract update.",
+        "slug": "<slug>",
+        "status": "completed",
+        "color": "#ff8800",
+        "workspace_id": "<id>",
+        "updated_at": "<timestamp>"
+    }
+}

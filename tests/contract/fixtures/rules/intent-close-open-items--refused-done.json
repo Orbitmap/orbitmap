@@ -1,0 +1,81 @@
+{
+    "name": "intent-close-open-items--refused-done",
+    "rule": "INTENT_CLOSE_OPEN_ITEMS",
+    "verdict": "refused",
+    "summary": "Closing to done with an open task and an open issue is refused with the item list and intent_close_blocked instructions.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "build",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user] ✅\n2. The product no longer does the old thing. [user] ✅\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n"
+            }
+        ],
+        "tasks": [
+            {
+                "ref": "task",
+                "status": "in_progress",
+                "intent": "intent"
+            }
+        ],
+        "issues": [
+            {
+                "ref": "issue",
+                "status": "open",
+                "intent": "intent"
+            }
+        ]
+    },
+    "request": {
+        "method": "PATCH",
+        "path": "/api/agent/intents/{intent}",
+        "body": {
+            "status": "done",
+            "logs": [
+                {
+                    "type": "decision",
+                    "content": "Closing this intent for the rule case."
+                }
+            ]
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "INTENT_CLOSE_OPEN_ITEMS",
+            "message": "Intent still has 2 open work item(s) — refusing to set status 'done'. Present the open items to the user, ask whether to relocate them, cancel them, or close anyway, then retry with close_with_open_items=relocate|cancel|force.",
+            "status": 422,
+            "open_items": [
+                {
+                    "number": "TS-<code>",
+                    "status": "in_progress"
+                },
+                {
+                    "number": "IS-<code>",
+                    "status": "open",
+                    "delivery_status": null
+                }
+            ]
+        },
+        "instructions": {
+            "rule": "intent_close_blocked",
+            "text": "Instructions (intent close blocked):\n  IN-<code> was NOT moved to done — these work items on it are still open:\n  - TS-<code> (in_progress)\n  - IS-<code> (open)\n\n  Present this list to the user and ask what should happen to the open items —\n  do not decide for them. Then retry the same status change carrying their\n  choice as close_with_open_items=<choice>:\n  - relocate — move the open items back to the workspace backlog (every move\n    is recorded on the work log), then close IN-<code>.\n  - cancel — close the open issues as not happening (issues become wont_fix;\n    open tasks stay attached with their status unchanged), then close\n    IN-<code>.\n  - force — close IN-<code> now, leaving the items attached and open."
+        },
+        "authored_logs": [],
+        "after": {
+            "intent": {
+                "status": "build"
+            },
+            "task": {
+                "status": "in_progress",
+                "delivery_status": null,
+                "intent": "intent"
+            },
+            "issue": {
+                "status": "open",
+                "delivery_status": null,
+                "intent": "intent"
+            }
+        }
+    }
+}

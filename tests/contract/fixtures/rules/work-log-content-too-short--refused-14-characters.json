@@ -1,0 +1,39 @@
+{
+    "name": "work-log-content-too-short--refused-14-characters",
+    "rule": "WORK_LOG_CONTENT_TOO_SHORT",
+    "verdict": "refused",
+    "summary": "Fourteen characters is below the floor of 15.",
+    "state": {
+        "intents": [
+            {
+                "ref": "intent",
+                "status": "build",
+                "outcome": "# Outcomes list\n\n1. A user can see the change described here. [user]\n2. The product no longer does the old thing. [user]\n\n# Why\n\nBecause.\n\n## Source\n\nOutcomes accepted by Test on 2026-09-09\n",
+                "logs": []
+            }
+        ]
+    },
+    "request": {
+        "method": "POST",
+        "path": "/api/agent/intents/{intent}/logs",
+        "body": {
+            "type": "note",
+            "content": "Fixed the bug."
+        }
+    },
+    "expect": {
+        "status": 422,
+        "error": {
+            "code": "WORK_LOG_CONTENT_TOO_SHORT",
+            "message": "The work log entry was rejected: content is 14 characters, the minimum is 15. Say what you actually did — what changed, what you decided, or what is blocking you.",
+            "status": 422
+        },
+        "instructions": null,
+        "authored_logs": [],
+        "after": {
+            "intent": {
+                "status": "build"
+            }
+        }
+    }
+}

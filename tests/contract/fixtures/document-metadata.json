@@ -1,0 +1,11 @@
+{
+    "data": {
+        "document_id": "<id>",
+        "title": "Contract Metadata Document, Relabelled",
+        "type": "decision",
+        "context": "Relabelled by the golden contract snapshot.",
+        "slug": "<slug>",
+        "version": 4,
+        "updated": true
+    }
+}

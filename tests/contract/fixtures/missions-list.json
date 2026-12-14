@@ -1,0 +1,45 @@
+{
+    "data": [
+        {
+            "id": "<id>",
+            "mission_number": "<number>",
+            "display_number": "MS-<code>",
+            "name": "Alpha Mission",
+            "description": "First mission for contract testing.",
+            "outcome": "Ship the first milestone.",
+            "status": "new",
+            "workspace_id": "<id>",
+            "start_date": null,
+            "end_date": null,
+            "created_by": {
+                "type": "agent",
+                "id": "<id>",
+                "name": "GoldenAgent"
+            },
+            "metadata": [],
+            "created_at": "<timestamp>",
+            "updated_at": "<timestamp>"
+        }
+    ],
+    "meta": {
+        "count": 1,
+        "total": 1,
+        "next_cursor": null,
+        "per_area": [],
+        "applied_filters": {
+            "areas": null,
+            "status": "new,active",
+            "hidden_by_status": 0,
+            "assignee": null,
+            "intent": null,
+            "mission": null,
+            "limit": 30
+        },
+        "scope": "workspace",
+        "workspace": {
+            "id": "<id>",
+            "slug": "<slug>",
+            "name": "Golden Test Workspace"
+        }
+    }
+}

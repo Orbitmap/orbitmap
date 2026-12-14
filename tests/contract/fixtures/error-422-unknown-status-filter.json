@@ -1,0 +1,24 @@
+{
+    "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Unknown status value: nonsense. Accepted: backlog, todo, in_progress, in_review, review_changes, done, cancelled, blocked — or \"all\" for no status filter.",
+        "status": 422,
+        "details": {
+            "status": {
+                "unknown": [
+                    "nonsense"
+                ],
+                "accepted": [
+                    "backlog",
+                    "todo",
+                    "in_progress",
+                    "in_review",
+                    "review_changes",
+                    "done",
+                    "cancelled",
+                    "blocked"
+                ]
+            }
+        }
+    }
+}
