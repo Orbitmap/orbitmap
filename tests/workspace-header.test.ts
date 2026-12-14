@@ -59,8 +59,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  // Only the `fetch` spy — `vi.restoreAllMocks()` would also strip the resolved values off
-  // the mocked config module, which is created once at import time.
   fetchSpy.mockRestore();
   delete process.env['ORBITMAP_WORKSPACE_ID'];
   delete process.env['ORBITMAP_AREA'];

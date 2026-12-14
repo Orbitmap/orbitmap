@@ -6,7 +6,7 @@ can agree on the direction before you spend time on it.
 
 ## Build and test
 
-You need Node.js 20 or newer and git.
+You need Node.js 20.19+ or 22.12+ and git (the test toolchain needs them; the published CLI runs on Node.js 20 or newer).
 
 ```bash
 npm ci

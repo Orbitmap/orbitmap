@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 // Mock config to avoid reading real config files
 vi.mock('../src/config.js', () => ({
@@ -21,6 +21,10 @@ import { OrbitMapClient } from '../src/adapters/cloud.js';
 describe('OrbitMapClient.updateTaskStatus', () => {
   let client: OrbitMapClient;
   let fetchSpy: ReturnType<typeof vi.spyOn>;
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
   beforeEach(() => {
     client = new OrbitMapClient('test-key', 'test-project', 'https://test.orbitmap.ai/api/agent');
