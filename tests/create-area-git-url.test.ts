@@ -30,6 +30,10 @@ describe('CloudAdapter.createArea git_url', () => {
   let client: OrbitMapClient;
   let fetchSpy: ReturnType<typeof vi.spyOn>;
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   beforeEach(() => {
     client = new OrbitMapClient('test-key', 'test-project', 'https://test.orbitmap.ai/api/agent');
     fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
