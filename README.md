@@ -195,6 +195,14 @@ Setting up Postgres for a team: see [Postgres mode](docs/user-guide.md#postgres-
 **Star to bookmark.** Come back when you have time to invest in your workflow.<br>
 **Watch to get notified.** A star does not send release news. Click **Watch → Custom → Releases** for that.
 
+<p align="center">
+  <a href="https://github.com/Orbitmap/orbitmap"><img src="docs/images/star.svg" alt="A cursor clicks Star on the orbitmap repository on GitHub: the button turns to Starred and small stars fly out" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Orbitmap/orbitmap"><b>⭐ Add your star now ↑</b></a>
+</p>
+
 # License
 
 Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [TRADEMARKS.md](TRADEMARKS.md).
