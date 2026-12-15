@@ -190,9 +190,9 @@ Setting up Postgres for a team: see [Postgres mode](docs/user-guide.md#postgres-
 | **For your agent** | https://orbitmap.ai/llms.txt                        |
 | **Contributing**   | [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [TRADEMARKS.md](TRADEMARKS.md) |
 
-# ⭐ Stay up to date
+# ⭐ Star to bookmark
 
-**Star to bookmark.** Come back when you have time to invest in your workflow.
+Come back when you have time to invest in your workflow.
 
 <p align="center">
   <a href="https://github.com/Orbitmap/orbitmap"><img src="docs/images/star.svg" alt="A cursor clicks Star on the orbitmap repository on GitHub: the button turns to Starred and small stars fly out" width="100%"></a>
